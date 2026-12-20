@@ -1,642 +1,131 @@
 <!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Localy - кейс Даниила Войнова</title>
-    <meta
-      name="description"
-      content="Кейс Localy: мобильное приложение для поиска компании по интересам и совместных встреч."
-    >
-    <script>
-      (() => {
-        const savedTheme = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
-      })();
-    </script>
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Flex:opsz,wght@8..144,600&family=Roboto+Mono:wght@400&display=swap");
-
-      :root {
-        color-scheme: light;
-        --page: #ffffff;
-        --surface: #f7f7f7;
-        --card: #ffffff;
-        --text: #000000;
-        --heading: #2c2c2c;
-        --muted: #656565;
-        --line: #e8e8e8;
-        --shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
-        --radius-xl: 48px;
-        --radius-lg: 40px;
-        --radius-md: 24px;
-        --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-        --page: #101010;
-        --surface: #191919;
-        --card: #202020;
-        --text: #f7f7f7;
-        --heading: #f2f2f2;
-        --muted: #a8a8a8;
-        --line: #323232;
-        --shadow: 0 -4px 14px rgba(0, 0, 0, 0.34);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        background: var(--page);
-        color: var(--text);
-        font-family: Inter, Arial, sans-serif;
-        transition: background-color 360ms var(--theme-ease), color 360ms var(--theme-ease);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      .case-page {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 240px;
-        position: relative;
-        left: 132px;
-        gap: 24px;
-        align-items: start;
-        width: min(calc(100vw - 300px), 1184px);
-        margin: 0 auto;
-        padding: 24px 0 48px;
-      }
-
-      .case-back-column {
-        display: flex;
-        justify-content: flex-start;
-        position: sticky;
-        top: 24px;
-        transform: translateX(-96px);
-        z-index: 2;
-        width: 72px;
-        margin-bottom: 24px;
-      }
-
-      .case-content {
-        position: relative;
-        min-width: 0;
-      }
-
-      .case-aside {
-        position: sticky;
-        top: 24px;
-        width: 240px;
-        min-height: 320px;
-        border-radius: var(--radius-xl);
-        background: var(--surface);
-        padding: 8px;
-        transition: background-color 360ms var(--theme-ease);
-      }
-
-      .case-aside-inner {
-        min-height: 304px;
-        border-radius: var(--radius-lg);
-        background: var(--card);
-        padding: 24px;
-        transition: background-color 360ms var(--theme-ease);
-      }
-
-      .back-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 72px;
-        height: 48px;
-        border: 0;
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--text);
-        font: inherit;
-        cursor: pointer;
-        transition:
-          background-color 360ms var(--theme-ease),
-          color 360ms var(--theme-ease),
-          transform 180ms ease,
-          opacity 180ms ease;
-      }
-
-      .back-link:hover {
-        transform: translateY(-1px);
-      }
-
-      .back-link img {
-        width: 20px;
-        height: 20px;
-        transform: rotate(180deg);
-      }
-
-      :root[data-theme="light"] .back-link img {
-        filter: invert(1);
-      }
-
-      .theme-switch {
-        display: grid;
-        grid-template-columns: 56px 56px;
-        position: relative;
-        gap: 4px;
-        width: 124px;
-        height: 48px;
-        padding: 4px;
-        border-radius: 999px;
-        background: #f1f1f1;
-        transition: background-color 360ms var(--theme-ease);
-      }
-
-      :root[data-theme="dark"] .theme-switch {
-        background: #2a2a2a;
-      }
-
-      .theme-switch::before {
-        position: absolute;
-        top: 4px;
-        left: 4px;
-        width: 56px;
-        height: 40px;
-        border-radius: 999px;
-        background: #fff;
-        content: "";
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        transition:
-          transform 360ms var(--theme-ease),
-          background-color 360ms var(--theme-ease),
-          box-shadow 360ms var(--theme-ease);
-      }
-
-      :root[data-theme="dark"] .theme-switch::before {
-        transform: translateX(60px);
-        background: #0f0f0f;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
-      }
-
-      .theme-switch button {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        place-items: center;
-        width: 56px;
-        height: 40px;
-        padding: 0;
-        border: 0;
-        border-radius: 999px;
-        background: transparent;
-        cursor: pointer;
-      }
-
-      .theme-switch img {
-        width: 20px;
-        height: 20px;
-        opacity: 0.58;
-        transform: scale(0.92);
-        transition:
-          opacity 240ms var(--theme-ease),
-          transform 240ms var(--theme-ease),
-          filter 360ms var(--theme-ease);
-      }
-
-      .theme-switch button[aria-pressed="true"] img {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      :root[data-theme="dark"] .theme-switch img {
-        filter: invert(1);
-      }
-
-      .case-nav {
-        display: grid;
-        gap: 18px;
-        margin-top: 32px;
-      }
-
-      .case-nav a {
-        color: var(--muted);
-        font-size: 16px;
-        line-height: 1.3;
-        transition: color 180ms ease;
-      }
-
-      .case-nav a:hover {
-        color: var(--text);
-      }
-
-      .hero {
-        overflow: hidden;
-        border-radius: var(--radius-xl);
-        background: var(--surface);
-        padding: 8px;
-        transition: background-color 360ms var(--theme-ease);
-      }
-
-      .hero-media {
-        min-height: 560px;
-        overflow: hidden;
-        border-radius: var(--radius-lg);
-      }
-
-      .hero-media img {
-        width: min(1220px, calc(100% - 48px));
-        margin: 28px auto 0;
-      }
-
-      .hero-card {
-        position: relative;
-        z-index: 1;
-        margin-top: -8px;
-        border-radius: var(--radius-lg);
-        background: var(--card);
-        box-shadow: var(--shadow);
-        padding: 32px;
-        transition: background-color 360ms var(--theme-ease), box-shadow 360ms var(--theme-ease);
-      }
-
-      .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 24px;
-      }
-
-      .tag {
-        display: inline-flex;
-        align-items: center;
-        height: 32px;
-        border-radius: 999px;
-        background: var(--surface);
-        padding: 0 16px;
-        font-family: "Roboto Mono", monospace;
-        font-size: 14px;
-        line-height: 1;
-        transition: background-color 360ms var(--theme-ease), color 360ms var(--theme-ease);
-      }
-
-      .hero-content {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
-        gap: 48px;
-        align-items: end;
-      }
-
-      h1,
-      h2,
-      h3 {
-        margin: 0;
-        font-family: "Roboto Flex", Inter, Arial, sans-serif;
-        font-weight: 600;
-        letter-spacing: -0.015em;
-      }
-
-      h1 {
-        color: var(--heading);
-        font-size: clamp(42px, 6vw, 88px);
-        line-height: 0.98;
-        transition: color 360ms var(--theme-ease);
-      }
-
-      .lead {
-        max-width: 680px;
-        margin: 24px 0 0;
-        color: var(--muted);
-        font-size: 20px;
-        line-height: 1.4;
-        transition: color 360ms var(--theme-ease);
-      }
-
-      .meta {
-        display: grid;
-        gap: 1px;
-        overflow: hidden;
-        border-radius: var(--radius-md);
-        background: var(--line);
-        transition: background-color 360ms var(--theme-ease);
-      }
-
-      .meta-row {
-        display: grid;
-        grid-template-columns: 112px minmax(0, 1fr);
-        gap: 24px;
-        background: var(--card);
-        padding: 18px 20px;
-        transition: background-color 360ms var(--theme-ease);
-      }
-
-      .meta-label {
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.3;
-        transition: color 360ms var(--theme-ease);
-      }
-
-      .meta-value {
-        color: var(--text);
-        font-size: 16px;
-        line-height: 1.4;
-        transition: color 360ms var(--theme-ease);
-      }
-
-      .content-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 16px;
-      }
-
-      .section-card {
-        min-height: 260px;
-        border-radius: var(--radius-lg);
-        background: var(--surface);
-        padding: 32px;
-        transition: background-color 360ms var(--theme-ease);
-      }
-
-      .section-card h2 {
-        color: var(--heading);
-        font-size: 28px;
-        line-height: 1.15;
-        transition: color 360ms var(--theme-ease);
-      }
-
-      .section-card p,
-      .section-card li {
-        color: var(--muted);
-        font-size: 16px;
-        line-height: 1.45;
-        transition: color 360ms var(--theme-ease);
-      }
-
-      .section-card p {
-        margin: 18px 0 0;
-      }
-
-      .section-card ul {
-        display: grid;
-        gap: 12px;
-        margin: 18px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .wide-card {
-        grid-column: span 2;
-      }
-
-      .footer-nav {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 16px;
-      }
-
-      .next-link {
-        display: inline-grid;
-        width: 72px;
-        height: 48px;
-        place-items: center;
-        border-radius: 999px;
-        background: var(--text);
-        transition:
-          background-color 360ms var(--theme-ease),
-          transform 180ms ease,
-          opacity 180ms ease;
-      }
-
-      .next-link:hover {
-        transform: translateY(-2px);
-        opacity: 0.86;
-      }
-
-      .next-link img {
-        width: 16px;
-        height: 16px;
-      }
-
-      :root[data-theme="dark"] .next-link img {
-        filter: invert(1);
-      }
-
-      @media (max-width: 1180px) {
-        .case-page {
-          grid-template-columns: 1fr;
-          left: 0;
-          width: auto;
-          padding: 12px;
-        }
-
-        .case-back-column {
-          position: static;
-          width: 72px;
-          margin-bottom: 12px;
-          transform: none;
-        }
-
-        .case-content {
-          order: 0;
-        }
-
-        .case-aside {
-          display: none;
-        }
-      }
-
-      @media (max-width: 920px) {
-        .hero-media {
-          min-height: 430px;
-        }
-
-        .hero-media img {
-          width: calc(100% - 24px);
-          margin-top: 20px;
-        }
-
-        .hero-content,
-        .content-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .wide-card {
-          grid-column: auto;
-        }
-      }
-
-      @media (max-width: 640px) {
-        .case-page {
-          padding: 8px;
-        }
-
-        .back-link {
-          width: 72px;
-          height: 48px;
-        }
-
-        .hero,
-        .section-card {
-          border-radius: 28px;
-        }
-
-        .hero-media,
-        .hero-card {
-          border-radius: 24px;
-        }
-
-        .hero-media {
-          min-height: 320px;
-        }
-
-        .hero-card,
-        .section-card {
-          padding: 20px;
-        }
-
-        .hero-content {
-          gap: 28px;
-        }
-
-        h1 {
-          font-size: 44px;
-        }
-
-        .lead {
-          font-size: 17px;
-        }
-
-        .meta-row {
-          grid-template-columns: 1fr;
-          gap: 6px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="case-page">
-      <div class="case-content">
-        <div class="case-back-column">
-          <a class="back-link" href="index.html" aria-label="Вернуться на главную">
-            <img src="assets/arrow.svg" alt="">
-          </a>
-        </div>
-
-        <article class="hero">
-          <div class="hero-media">
-            <img src="assets/localy-phones-v4.png" alt="Экраны мобильного приложения Localy">
-          </div>
-
-          <section class="hero-card" aria-labelledby="case-title">
-            <div class="tags">
-              <span class="tag">B2C</span>
-              <span class="tag">MOBILE</span>
-              <span class="tag">2026</span>
-            </div>
-
-            <div class="hero-content">
-              <div>
-                <h1 id="case-title">Localy</h1>
-                <p class="lead">
-                  Приложение для поиска компании по интересам и совместных встреч:
-                  от сценариев и быстрых прототипов до визуальной системы мобильного продукта.
-                </p>
-              </div>
-
-              <dl class="meta">
-                <div class="meta-row">
-                  <dt class="meta-label">Роль</dt>
-                  <dd class="meta-value">Продуктовый дизайнер</dd>
-                </div>
-                <div class="meta-row">
-                  <dt class="meta-label">Платформа</dt>
-                  <dd class="meta-value">iOS, Android</dd>
-                </div>
-                <div class="meta-row">
-                  <dt class="meta-label">Фокус</dt>
-                  <dd class="meta-value">События, интересы, встречи</dd>
-                </div>
-              </dl>
-            </div>
-          </section>
-        </article>
-
-        <section class="content-grid" aria-label="Описание кейса">
-          <article class="section-card" id="context">
-          <h2>Задача</h2>
-          <p>
-            Собрать понятный мобильный сценарий, в котором пользователь быстро
-            находит событие, оценивает детали и понимает, с кем пойдет.
-          </p>
-        </article>
-
-        <article class="section-card" id="structure">
-          <h2>Решение</h2>
-          <p>
-            Главный экран строится вокруг карточек встреч, фильтров по интересам
-            и короткого пути к созданию события без перегруза интерфейса.
-          </p>
-        </article>
-
-        <article class="section-card" id="concept">
-          <h2>Результат</h2>
-          <p>
-            Получился цельный прототип продукта: лента событий, профиль встречи,
-            категории, навигация и базовая визуальная система.
-          </p>
-        </article>
-
-        <article class="section-card wide-card" id="design-system">
-          <h2>Что сделано</h2>
-          <ul>
-            <li>Спроектированы ключевые пользовательские сценарии поиска и выбора события.</li>
-            <li>Собраны мобильные экраны с карточками, фильтрами, категориями и деталями встречи.</li>
-            <li>Подготовлена визуальная подача кейса для портфолио и первого экрана сайта.</li>
-          </ul>
-        </article>
-
-        <article class="section-card" id="render">
-          <h2>Дальше</h2>
-          <p>
-            Кейс можно расширить экранами создания встречи, онбордингом,
-            состояниями пустой выдачи и проверкой гипотез на прототипе.
-          </p>
-        </article>
-      </section>
-
-      <nav class="footer-nav" aria-label="Навигация по кейсу">
-        <a class="next-link" href="index.html" aria-label="Вернуться на главную">
-          <img src="assets/arrow.svg" alt="">
-        </a>
-      </nav>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Localy - кейс Даниила Войнова</title>
+  <meta name="description" content="Мобильное приложение для поиска компании по интересам и совместных встреч. Кейс Localy.">
+  <link rel="stylesheet" href="case-localy.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (_) {}</script>
+</head>
+<body>
+  <main class="case-page" id="top">
+    <div class="back-rail">
+      <a class="back-link" href="index.html" aria-label="Вернуться на главную" title="На главную"><img src="assets/case-back.svg" width="16" height="16" alt=""></a>
+    </div>
+    <div class="mobile-case-controls">
+      <div class="theme-switch" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-option="light" aria-label="Светлая тема" aria-pressed="true" title="Светлая тема"><img src="assets/case-sun.svg" width="20" height="20" alt=""></button>
+        <button type="button" data-theme-option="dark" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема"><img src="assets/case-moon.svg" width="20" height="20" alt=""></button>
       </div>
-
+    </div>
+    <div class="case-content">
+      <header class="case-header">
+        <div class="tags" aria-label="Категории проекта"><span class="tag">B2C</span><span class="tag">MOBILE</span><span class="tag">2026</span></div>
+        <h1>Мобильное приложение для поиска компании<br class="desktop-break"> по интересам и совместных встреч</h1>
+      </header>
+      <div class="version-switch" role="group" aria-label="Версия кейса" data-version="full">
+        <span class="version-indicator" aria-hidden="true"></span>
+        <button type="button" data-version-option="full" aria-pressed="true">Полностью</button>
+        <button type="button" data-version-option="short" aria-pressed="false">Кратко</button>
+      </div>
+      <nav class="mobile-case-nav" aria-label="Разделы кейса">
+        <a href="#context">Контекст</a><a href="#research">Исследования</a><a href="#comparison">Сравнение</a><a href="#journey-map">CJM</a><a href="#user-pains">Боли</a>
+      </nav>
+      <section class="overview-shell" id="context" aria-label="Обзор проекта">
+        <div class="phones-stage"><img class="phones" src="assets/localy-case-phones.png" width="683" height="459" alt="Три экрана Localy: мои события, главная лента и подробности встречи"></div>
+        <div class="overview">
+          <article class="text-panel context-panel">
+            <h2>Контекст</h2>
+            <p>Сервисы мероприятий помогают найти, куда сходить, но не всегда — с кем пойти. Из-за отсутствия подходящей компании даже интересные планы часто остаются нереализованными.<br>Localy — мобильное приложение, которое объединяет людей по интересам и помогает превращать планы в реальные встречи. Здесь можно найти компанию, присоединиться к событию или организовать своё — всё в одном месте.</p>
+          </article>
+          <div class="panel-pair findings">
+            <article class="text-panel">
+              <h2>Постановка задачи</h2>
+              <p>Спроектировать мобильное приложение. Создать удобный и понятный интерфейс, позволяющий быстро находить подходящие события, присоединяться к ним или создавать собственные встречи, объединяя все этапы взаимодействия<br>в одном приложении.</p>
+            </article>
+            <article class="text-panel">
+              <h2>Проблема</h2>
+              <p>Людям не всегда удаётся найти компанию для совместного досуга среди своего окружения. Поиск единомышленников за пределами привычного круга общения требует времени и усилий, из-за чего интересные планы часто остаются нереализованными.</p>
+            </article>
+          </div>
+          <article class="text-panel result-panel">
+            <h2>Результат</h2>
+            <p>Разработан дизайн мобильного приложения Localy с ключевыми пользовательскими сценариями и интерактивными прототипами. Проведено UX-тестирование, по результатам которого доработан интерфейс и улучшено удобство взаимодействия с приложением.</p>
+          </article>
+          <div class="panel-pair metrics">
+            <article class="text-panel"><h2>90%</h2><p>Участников успешно справились с прохождением сценариев</p></article>
+            <article class="text-panel"><h2>85%</h2><p>Участников в опросе сочли положительным приложение Localy</p></article>
+          </div>
+        </div>
+      </section>
+      <h2 class="research-heading" id="research">1. Погружение в задачу и исследования</h2>
+      <section class="research-section benchmark" id="benchmark" aria-labelledby="benchmark-title">
+        <button class="research-media benchmark-media image-open" type="button" data-image-full="assets/localy-benchmark-full.png" aria-label="Открыть бенчмаркинг в полном размере" aria-haspopup="dialog"><img src="assets/localy-benchmark.png" alt="Бенчмаркинг: экраны и пользовательские сценарии конкурентов"></button>
+        <div class="text-panel research-caption">
+          <h2 id="benchmark-title">1. Погружение в задачу и бенчмаркинг</h2>
+          <p>Разобрал трёх основных конкурентов: «Кавёр», «Invitor» и «InParty». Изучил функциональность приложений, прошёл ключевые пользовательские сценарии и сравнил подходы к поиску компании и организации встреч. Это помогло выявить сильные и слабые стороны существующих решений и определить, какие возможности стоит реализовать в Localy.</p>
+        </div>
+      </section>
+      <section class="research-section comparison" id="comparison" aria-labelledby="comparison-title">
+        <button class="research-media comparison-media comparison-open image-open" type="button" data-image-full="assets/localy-comparison-full.png" aria-label="Открыть таблицу сравнения в полном размере" aria-haspopup="dialog"><img src="assets/localy-comparison.png" alt="Матрица сравнения функций Invitor, InParty и Кавёр"></button>
+        <div class="text-panel research-caption">
+          <h2 id="comparison-title">Сравнение функционала конкурентов</h2>
+          <p>Для более детального анализа систематизировал функции конкурентов и сравнил их по ключевым категориям: регистрация, поиск событий, участие во встречах, общение и создание собственных мероприятий.<br>На основе сравнения составил матрицу функций, которая помогла определить наиболее полезные возможности для реализации в Localy.</p>
+        </div>
+      </section>
+      <section class="research-section feature-matrix" id="feature-matrix" aria-labelledby="matrix-title">
+        <button class="research-media matrix-media image-open" type="button" data-image-full="assets/localy-feature-matrix.png" aria-label="Открыть матрицу функций в полном размере" aria-haspopup="dialog"><img src="assets/localy-feature-matrix.png" alt="Матрица наличия функций у Invitor, InParty и Кавёр"></button>
+        <div class="text-panel research-caption">
+          <h2 id="matrix-title">Сравнение функционала конкурентов</h2>
+          <p>Для более детального анализа систематизировал функции конкурентов и сравнил их по ключевым категориям: регистрация, поиск событий, участие во встречах, общение и создание собственных мероприятий.<br>На основе сравнения составил матрицу функций, которая помогла определить наиболее полезные возможности для реализации в Localy.</p>
+        </div>
+      </section>
+      <section class="research-section journey-map" id="journey-map" aria-labelledby="journey-title">
+        <button class="research-media journey-media image-open" type="button" data-image-full="assets/localy-journey-map.png" data-gallery="assets/localy-cjm-1.png,assets/localy-cjm-2.png,assets/localy-cjm-3.png" aria-label="Открыть карту пути пользователя по частям" aria-haspopup="dialog"><img src="assets/localy-journey-map.png" alt="Карта пути пользователя: действия, эмоции, барьеры и возможности"></button>
+        <div class="text-panel research-caption">
+          <h2 id="journey-title">Сравнение функционала конкурентов</h2>
+          <p>Для более детального анализа систематизировал функции конкурентов и сравнил их по ключевым категориям: регистрация, поиск событий, участие во встречах, общение и создание собственных мероприятий.<br>На основе сравнения составил матрицу функций, которая помогла определить наиболее полезные возможности для реализации в Localy.</p>
+        </div>
+      </section>
+      <section class="pain-section" id="user-pains" aria-labelledby="pains-title">
+        <h2 id="pains-title">Боли пользователей</h2>
+        <div class="pain-grid">
+          <article class="pain-card">
+            <div class="pain-visual interests"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
+            <div class="pain-copy"><h3>Поиск по интересам</h3><p>Людям проще находить компанию для конкретного занятия, чем просто знакомиться. Поиск событий по интересам, категориям, дате и местоположению поможет быстрее находить подходящие встречи.</p></div>
+          </article>
+          <article class="pain-card">
+            <div class="pain-visual transparency"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
+            <div class="pain-copy"><h3>Прозрачность встреч</h3><p>Пользователи охотнее присоединяются к событиям, когда заранее знают все детали. Подробная информация о встрече, организаторе, участниках, месте и времени поможет снизить неопределённость.</p></div>
+          </article>
+          <article class="pain-card">
+            <div class="pain-visual events"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
+            <div class="pain-copy"><h3>Готовые события</h3><p>Присоединиться к уже организованной встрече проще, чем создавать собственную. Лента готовых событий с удобной навигацией позволит быстро выбрать подходящее занятие и подать заявку на участие.</p></div>
+          </article>
+          <article class="pain-card">
+            <div class="pain-visual safety"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
+            <div class="pain-copy"><h3>Безопасность</h3><p>Доверие играет важную роль при встречах с незнакомыми людьми. Верификация пользователей, подтверждённые профили и информация об участниках помогут повысить ощущение безопасности.</p></div>
+          </article>
+          <article class="pain-card">
+            <div class="pain-visual participants"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
+            <div class="pain-copy"><h3>Контроль участников</h3><p>Организаторам важно самостоятельно решать, кто присоединится к их встрече. Система заявок с просмотром профилей, комментариями и возможностью одобрения участников обеспечит контроль над составом группы.</p></div>
+          </article>
+          <article class="pain-card">
+            <div class="pain-visual simplicity"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
+            <div class="pain-copy"><h3>Простота взаимодействия</h3><p>Чем меньше действий требуется для участия во встрече, тем выше вероятность завершения сценария. Упрощённый путь от поиска события до подачи заявки поможет избежать лишних шагов и переходов.</p></div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div class="aside-rail">
       <aside class="case-aside" aria-label="Содержание кейса">
         <div class="case-aside-inner">
-          <div class="theme-switch" role="radiogroup" aria-label="Тема оформления">
-            <button class="theme-option" type="button" data-theme-option="light" aria-label="Светлая тема" aria-pressed="true">
-              <img src="assets/sun.svg" alt="">
-            </button>
-            <button class="theme-option" type="button" data-theme-option="dark" aria-label="Темная тема" aria-pressed="false">
-              <img src="assets/moon.svg" alt="">
-            </button>
+          <div class="theme-switch" role="group" aria-label="Тема оформления">
+            <button type="button" data-theme-option="light" aria-label="Светлая тема" aria-pressed="true" title="Светлая тема"><img src="assets/case-sun.svg" width="20" height="20" alt=""></button>
+            <button type="button" data-theme-option="dark" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема"><img src="assets/case-moon.svg" width="20" height="20" alt=""></button>
           </div>
-
-          <nav class="case-nav">
+          <nav class="case-nav" aria-label="Разделы кейса">
             <a href="#context">Контекст</a>
             <a href="#structure">Структура</a>
             <a href="#concept">Концепция</a>
@@ -645,28 +134,27 @@
           </nav>
         </div>
       </aside>
-    </main>
-
-    <script>
-      (() => {
-        const root = document.documentElement;
-        const buttons = document.querySelectorAll("[data-theme-option]");
-
-        function setTheme(theme) {
-          root.dataset.theme = theme;
-          localStorage.setItem("theme", theme);
-          buttons.forEach((button) => {
-            const isActive = button.dataset.themeOption === theme;
-            button.setAttribute("aria-pressed", String(isActive));
-          });
-        }
-
-        buttons.forEach((button) => {
-          button.addEventListener("click", () => setTheme(button.dataset.themeOption));
-        });
-
-        setTheme(root.dataset.theme || "light");
-      })();
-    </script>
-  </body>
+    </div>
+  </main>
+  <footer class="case-footer"><a href="#">Политика обработки данных</a></footer>
+  <dialog class="image-viewer" aria-label="Таблица сравнения конкурентов">
+    <div class="viewer-toolbar">
+      <button type="button" data-zoom="out" aria-label="Уменьшить" title="Уменьшить">−</button>
+      <output class="viewer-scale" aria-live="polite">100%</output>
+      <button type="button" data-zoom="in" aria-label="Увеличить" title="Увеличить">+</button>
+      <button type="button" data-zoom="fit" aria-label="Показать целиком" title="Показать целиком">↔</button>
+      <button type="button" class="viewer-close" aria-label="Закрыть таблицу" title="Закрыть">×</button>
+    </div>
+    <div class="viewer-scroll" tabindex="0" aria-label="Полное изображение таблицы">
+      <img class="viewer-image" src="assets/localy-comparison-full.png" alt="Полная таблица сравнения функций Invitor, InParty и Кавёр" draggable="false">
+    </div>
+    <nav class="viewer-navigation" aria-label="Части карты пути пользователя" hidden>
+      <button type="button" data-slide="previous" aria-label="Предыдущая часть" title="Предыдущая часть">←</button>
+      <output class="viewer-counter" aria-live="polite">1 / 3</output>
+      <button type="button" data-slide="next" aria-label="Следующая часть" title="Следующая часть">→</button>
+    </nav>
+  </dialog>
+  <script src="click-sound.js"></script>
+  <script src="case-localy.js"></script>
+</body>
 </html>

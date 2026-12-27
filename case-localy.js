@@ -1,13 +1,13 @@
 (() => {
   const root = document.documentElement;
-  const themeButtons = document.querySelectorAll('[data-theme-option]');
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeOption === theme)));
-    try { localStorage.setItem('theme', theme); } catch (_) {}
-  }
-  themeButtons.forEach(button => button.addEventListener('click', () => setTheme(button.dataset.themeOption)));
-  setTheme(root.dataset.theme);
+  const steps = document.querySelectorAll('.steps button');
+  const frames = document.querySelectorAll('.frames img');
+  steps.forEach((button, index) => button.addEventListener('click', () => {
+    steps.forEach((step, i) => {
+      step.setAttribute('aria-pressed', String(i === index));
+      frames[i].hidden = i !== index;
+    });
+  }));
   const control = document.querySelector('.version-switch');
   const options = [...control.querySelectorAll('[data-version-option]')];
   function selectVersion(button) {

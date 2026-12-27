@@ -3,157 +3,208 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Localy - кейс Даниила Войнова</title>
-  <meta name="description" content="Мобильное приложение для поиска компании по интересам и совместных встреч. Кейс Localy.">
+  <title>Localy · Даниил Войнов</title>
+  <meta name="description" content="Как я спроектировал Localy: поиск компании по интересам, заявки на встречи и организация событий.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="case-layout.css">
   <link rel="stylesheet" href="case-localy.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (_) {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch {}</script>
 </head>
-<body>
-  <main class="case-page" id="top">
-    <div class="back-rail">
-      <a class="back-link" href="index.html" aria-label="Вернуться на главную" title="На главную"><img src="assets/case-back.svg" width="16" height="16" alt=""></a>
+<body id="top">
+  <nav aria-label="Навигация по портфолио">
+    <a href="index.html#panel-work"><img src="assets/case-back.svg" width="16" alt="">Работы</a>
+    <a class="name" href="index.html">Даниил Войнов</a>
+    <a class="contact" style="margin-left:auto;margin-right:18px" href="https://t.me/veytwave">Telegram</a>
+    <button type="button" aria-label="Тёмная тема" title="Тёмная тема"><img width="19" src="assets/case-moon.svg" alt=""></button>
+  </nav>
+  <main>
+    <header>
+      <h1>Localy<span>Приложение для тех, кто знает, чем заняться, но ищет компанию</span></h1>
+      <p><span>Роль:</span>Продуктовый дизайнер · 2026</p>
+    </header>
+    <div class="screens cover">
+      <img src="assets/localy/welcome-ref.png" width="393" height="852" alt="Вход в Localy">
+      <img src="assets/localy/home-design.png" width="393" height="852" alt="Лента встреч">
+      <img src="assets/localy/event-design.png" width="393" height="852" alt="Карточка футбольной встречи">
     </div>
-    <div class="mobile-case-controls">
-      <div class="theme-switch" role="group" aria-label="Тема оформления">
-        <button type="button" data-theme-option="light" aria-label="Светлая тема" aria-pressed="true" title="Светлая тема"><img src="assets/case-sun.svg" width="20" height="20" alt=""></button>
-        <button type="button" data-theme-option="dark" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема"><img src="assets/case-moon.svg" width="20" height="20" alt=""></button>
+    <div class="version-switch" role="group" aria-label="Версия кейса" data-version="full">
+      <button type="button" data-version-option="full" aria-pressed="true">Полностью</button>
+      <button type="button" data-version-option="short" aria-pressed="false">Кратко</button>
+    </div>
+    <section class="brief" id="context">
+      <h2>Задача</h2>
+      <p>Хочется поиграть в футбол сегодня вечером, но друзья заняты. А в соседнем районе команда как раз ищет ещё двух игроков. Как помочь им найти друг друга и договориться о встрече?</p>
+      <h2>Решение</h2>
+      <p>В Localy знакомство начинается с конкретного плана. В ленте можно найти игру рядом, узнать, кто уже идёт, и присоединиться. Если подходящей игры нет, можно собрать свою команду.</p>
+      <h2>Результат</h2>
+      <p>Спроектировал мобильное приложение для участников и организаторов, собрал интерактивные прототипы и доработал интерфейс после UX-тестирования.</p>
+    </section>
+    <section class="full">
+      <h2>Моя роль</h2>
+      <p>Я сравнил сервисы для поиска компании, составил карту пути пользователя и определил функции для первой версии. Затем связал в прототипе ленту, карточку встречи, заявки и переписку.</p>
+    </section>
+    <section class="research full" id="research">
+      <h2>Как устроен поиск компании</h2>
+      <p>В Invitor, InParty и «Кавре» я прошёл путь от регистрации до выбора активности. Сравнил, что человек узнаёт о группе до встречи и как может связаться с ней. В таблице собрал наблюдения по изученным версиям приложений и возможные сложности для участника.</p>
+      <table class="comparison" id="comparison" aria-label="Сравнение сервисов для поиска компании">
+        <thead><tr><th scope="col">Сервис</th><th scope="col" class="plus">+ Сильные стороны</th><th scope="col" class="minus">− Ограничения</th><th scope="col">Решение в Localy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Invitor<small>Первый вход</small></th>
+            <td data-label="+ Сильные стороны">Можно сразу искать занятия в ленте или на карте, без вводного опроса.</td>
+            <td data-label="− Ограничения">Без знакомства с сервисом новичку приходится самому выяснять, как попасть в группу.</td>
+            <td data-label="Решение в Localy">На первом экране объяснил идею встреч по интересам. В карточке оставил одно основное действие: «Хочу пойти».</td></tr>
+          <tr><th scope="row">InParty<small>Карточка встречи</small></th>
+            <td data-label="+ Сильные стороны">Можно посмотреть организатора, участников и похожие встречи.</td>
+            <td data-label="− Ограничения">В изученной карточке я не нашёл прямого перехода в чат встречи. Для уточнения деталей приходится искать другой путь.</td>
+            <td data-label="Решение в Localy">Выделил чаты событий в сообщениях. Закрепил ссылку на встречу над перепиской.</td></tr>
+          <tr><th scope="row">Кавёр<small>Интересы</small></th>
+            <td data-label="+ Сильные стороны">При знакомстве с сервисом можно указать свои интересы и цели.</td>
+            <td data-label="− Ограничения">Если уже знаешь, что ищешь, вопросы до просмотра афиши могут задержать поиск.</td>
+            <td data-label="Решение в Localy">Вынес категории и быстрый выбор даты в ленту. Сегодня можно искать футбол, а завтра книжный клуб.</td></tr>
+        </tbody>
+      </table>
+      <div class="sources" id="benchmark">
+        <button class="research-media benchmark-media image-open" type="button" data-image-full="assets/localy-benchmark-full.png" aria-label="Открыть бенчмаркинг в полном размере" aria-haspopup="dialog"><img loading="lazy" src="assets/localy-benchmark.png" alt="Бенчмаркинг: экраны и пользовательские сценарии конкурентов"><span>Экраны аналогов ↗</span></button>
+        <button class="research-media comparison-media comparison-open image-open" type="button" data-image-full="assets/localy-comparison-full.png" aria-label="Открыть таблицу сравнения в полном размере" aria-haspopup="dialog"><img loading="lazy" src="assets/localy-comparison.png" alt="Матрица сравнения функций Invitor, InParty и Кавёр"><span>Сравнение функций ↗</span></button>
+        <button class="research-media matrix-media image-open" type="button" data-image-full="assets/localy-feature-matrix.png" aria-label="Открыть матрицу функций в полном размере" aria-haspopup="dialog"><img loading="lazy" src="assets/localy-feature-matrix.png" alt="Матрица наличия функций у Invitor, InParty и Кавёр"><span>Матрица функций ↗</span></button>
+      </div>
+    </section>
+    <section class="full" id="user-pains">
+      <h2>Что мешает пойти на встречу</h2>
+      <p>Для участника самое сложное начинается после поиска. Даже если время подходит, остаются вопросы: кто собирается, можно ли прийти одному и есть ли ещё места?</p>
+      <dl class="priorities">
+        <dt>01 / Понять формат</dt><dd>Вместо общего «Спорт» в названии видно «Футбол 8×8». По описанию можно понять, кого ждут и что взять с собой.</dd>
+        <dt>02 / Познакомиться заранее</dt><dd>В карточке видны участники и организатор. Профиль, рейтинг и верификация дают больше информации о незнакомой компании.</dd>
+        <dt>03 / Управлять составом</dt><dd>Для прогулки достаточно открытого входа. Для игры с ограниченным числом мест организатор может принимать заявки вручную.</dd>
+      </dl>
+    </section>
+    <section class="research full" id="journey-map">
+      <h2>Карта пути пользователя</h2>
+      <p>На карте я связал действия человека с его ожиданиями и сомнениями. Например, после отправки заявки ему важно знать, можно ли уже рассчитывать на игру. Поэтому разделил отправку заявки и подтверждение участия.</p>
+        <button class="research-media journey-media image-open" type="button" data-image-full="assets/localy-journey-map.png" data-gallery="assets/localy-cjm-1.png,assets/localy-cjm-2.png,assets/localy-cjm-3.png" aria-label="Открыть карту пути пользователя по частям" aria-haspopup="dialog"><img loading="lazy" src="assets/localy-journey-map.png" alt="Карта пути пользователя: действия, эмоции, барьеры и возможности"></button>
+    </section>
+    <section class="research" id="structure">
+      <h2>User flow: участник и организатор</h2>
+      <p>Оба начинают в одной ленте. Участник ищет готовую встречу, организатор создаёт её и собирает группу. Когда состав определён, оба переходят в общий чат.</p>
+      <div class="routes">
+        <details name="localy-flow" open>
+          <summary><span>01</span>Найти встречу</summary>
+          <ol>
+            <li>Выбрать город<span>Проверить город в шапке и выбрать день: сегодня, завтра или конкретную дату.</span></li>
+            <li>Сузить поиск<span>Открыть категорию «Спорт» или ввести «футбол» в поиске.</span></li>
+            <li>Сравнить варианты<span>Сверить время, место и состав группы. Сохранить интересное событие или открыть его сразу.</span></li>
+          </ol>
+          <img src="assets/localy/home-design.png" width="393" height="852" alt="Лента встреч">
+        </details>
+        <details name="localy-flow">
+          <summary><span>02</span>Присоединиться к игре</summary>
+          <ol>
+            <li>Открыть событие<span>Изучить описание, адрес стадиона и список участников.</span></li>
+            <li>Нажать «Хочу пойти»<span>При свободном входе участие подтверждается сразу. Если нужен отбор, отправить заявку.</span></li>
+            <li>Проверить статус<span>Вернуться в «Мои события» и посмотреть, принял ли организатор заявку.</span></li>
+          </ol>
+          <img src="assets/localy/event-design.png" width="393" height="852" alt="Карточка футбольной встречи">
+        </details>
+        <details name="localy-flow">
+          <summary><span>03</span>Создать свою встречу</summary>
+          <ol>
+            <li>Описать идею<span>Добавить обложку, название и описание. Для футбола важно указать формат игры.</span></li>
+            <li>Назначить время<span>Выбрать день в календаре и указать начало.</span></li>
+            <li>Поставить точку на карте<span>Уточнить место встречи и перейти к настройкам группы.</span></li>
+          </ol>
+          <img src="assets/localy/create-1.png" width="393" height="852" alt="Описание события">
+        </details>
+        <details name="localy-flow">
+          <summary><span>04</span>Собрать группу</summary>
+          <ol>
+            <li>Ограничить размер<span>Указать, сколько человек нужно для встречи.</span></li>
+            <li>Настроить вход<span>Разрешить вступать сразу или по заявке. При необходимости ограничить участие подтверждёнными профилями.</span></li>
+            <li>Разобрать заявки<span>Открыть своё событие, посмотреть профили и решить, кого принять.</span></li>
+          </ol>
+          <img src="assets/localy/create-settings.png" width="393" height="852" alt="Настройки участия">
+        </details>
+        <details name="localy-flow">
+          <summary><span>05</span>Договориться в чате</summary>
+          <ol>
+            <li>Найти переписку<span>Отдельно доступны чаты событий и личные сообщения.</span></li>
+            <li>Уточнить детали<span>Договориться, кто возьмёт мяч и у какого входа встретиться.</span></li>
+            <li>Вернуться к событию<span>Из шапки чата открыть карточку и ещё раз проверить адрес и время.</span></li>
+          </ol>
+          <img src="assets/localy/chat-conversation.png" width="393" height="852" alt="Чат футбольной команды">
+        </details>
+        <details name="localy-flow">
+          <summary><span>06</span>Проверить профиль</summary>
+          <ol>
+            <li>Познакомиться<span>Посмотреть фото, город, рейтинг и число организованных встреч.</span></li>
+            <li>Настроить свой профиль<span>Обновить данные, перейти к верификации или настроить уведомления.</span></li>
+          </ol>
+          <img src="assets/localy/profile-reference.png" width="393" height="852" alt="Профиль участника">
+        </details>
+      </div>
+    </section>
+    <div class="screens pair">
+      <img src="assets/localy/home-design.png" width="393" height="852" alt="Лента встреч">
+      <img src="assets/localy/event-design.png" width="393" height="852" alt="Карточка футбольной встречи">
+    </div>
+    <section id="concept">
+      <h2>От ленты до заявки</h2>
+      <p>В ленте я оставил то, что помогает быстро отсеять неподходящие варианты: дату, место и участников. В карточке добавил точный адрес, продолжительность и описание. Кнопка «Хочу пойти» остаётся внизу экрана.</p>
+    </section>
+    <div class="creation">
+      <div class="steps" role="group" aria-label="Шаги создания встречи">
+        <button type="button" aria-pressed="true">Описание</button>
+        <button type="button" aria-pressed="false">Дата</button>
+        <button type="button" aria-pressed="false">Место</button>
+        <button type="button" aria-pressed="false">Участие</button>
+      </div>
+      <div class="frames" aria-live="polite">
+      <img src="assets/localy/create-1.png" width="393" height="852" alt="Описание события">
+      <img hidden src="assets/localy/create-date.png" width="393" height="852" alt="Выбор даты">
+      <img hidden src="assets/localy/create-place.png" width="393" height="852" alt="Точка на карте">
+      <img hidden src="assets/localy/create-settings.png" width="393" height="852" alt="Настройки участия">
       </div>
     </div>
-    <div class="case-content">
-      <header class="case-header">
-        <div class="tags" aria-label="Категории проекта"><span class="tag">B2C</span><span class="tag">MOBILE</span><span class="tag">2026</span></div>
-        <h1>Мобильное приложение для поиска компании<br class="desktop-break"> по интересам и совместных встреч</h1>
-      </header>
-      <div class="version-switch" role="group" aria-label="Версия кейса" data-version="full">
-        <span class="version-indicator" aria-hidden="true"></span>
-        <button type="button" data-version-option="full" aria-pressed="true">Полностью</button>
-        <button type="button" data-version-option="short" aria-pressed="false">Кратко</button>
+    <section id="design-system">
+      <h2>Как собрать свою встречу</h2>
+      <p>Разделил создание события на четыре шага: описание, время, место и условия участия. Полоска сверху показывает прогресс. Для даты использовал календарь, для места карту, а настройки группы оставил напоследок.</p>
+    </section>
+    <div class="screens ">
+      <img src="assets/localy/profile-reference.png" width="393" height="852" alt="Профиль участника">
+      <img src="assets/localy/chat-list.png" width="393" height="852" alt="Чаты встреч и личные сообщения">
+      <img src="assets/localy/chat-conversation.png" width="393" height="852" alt="Чат футбольной команды">
+    </div>
+    <section id="render">
+      <h2>От заявки до общего чата</h2>
+      <p>Организатор выбирает, кто может присоединиться и нужно ли подтверждение. После этого участники договариваются о деталях в чате. Адрес и время не теряются в сообщениях: карточку встречи можно открыть прямо из переписки.</p>
+    </section>
+    <section class="research">
+      <h2>Что показало тестирование</h2>
+      <p>В прототипе я проверял прохождение сценариев, а в опросе отдельно спрашивал об общем впечатлении от Localy.</p>
+      <div class="results">
+        <p><strong>90%</strong>участников успешно прошли предложенные сценарии</p>
+        <p><strong>85%</strong>опрошенных положительно оценили приложение</p>
       </div>
-      <nav class="mobile-case-nav" aria-label="Разделы кейса">
-        <a href="#context">Контекст</a><a href="#research">Исследования</a><a href="#comparison">Сравнение</a><a href="#journey-map">CJM</a><a href="#user-pains">Боли</a>
-      </nav>
-      <section class="overview-shell" id="context" aria-label="Обзор проекта">
-        <div class="phones-stage"><img class="phones" src="assets/localy-case-phones.png" width="683" height="459" alt="Три экрана Localy: мои события, главная лента и подробности встречи"></div>
-        <div class="overview">
-          <article class="text-panel context-panel">
-            <h2>Контекст</h2>
-            <p>Сервисы мероприятий помогают найти, куда сходить, но не всегда — с кем пойти. Из-за отсутствия подходящей компании даже интересные планы часто остаются нереализованными.<br>Localy — мобильное приложение, которое объединяет людей по интересам и помогает превращать планы в реальные встречи. Здесь можно найти компанию, присоединиться к событию или организовать своё — всё в одном месте.</p>
-          </article>
-          <div class="panel-pair findings">
-            <article class="text-panel">
-              <h2>Постановка задачи</h2>
-              <p>Спроектировать мобильное приложение. Создать удобный и понятный интерфейс, позволяющий быстро находить подходящие события, присоединяться к ним или создавать собственные встречи, объединяя все этапы взаимодействия<br>в одном приложении.</p>
-            </article>
-            <article class="text-panel">
-              <h2>Проблема</h2>
-              <p>Людям не всегда удаётся найти компанию для совместного досуга среди своего окружения. Поиск единомышленников за пределами привычного круга общения требует времени и усилий, из-за чего интересные планы часто остаются нереализованными.</p>
-            </article>
-          </div>
-          <article class="text-panel result-panel">
-            <h2>Результат</h2>
-            <p>Разработан дизайн мобильного приложения Localy с ключевыми пользовательскими сценариями и интерактивными прототипами. Проведено UX-тестирование, по результатам которого доработан интерфейс и улучшено удобство взаимодействия с приложением.</p>
-          </article>
-          <div class="panel-pair metrics">
-            <article class="text-panel"><h2>90%</h2><p>Участников успешно справились с прохождением сценариев</p></article>
-            <article class="text-panel"><h2>85%</h2><p>Участников в опросе сочли положительным приложение Localy</p></article>
-          </div>
-        </div>
-      </section>
-      <h2 class="research-heading" id="research">1. Погружение в задачу и исследования</h2>
-      <section class="research-section benchmark" id="benchmark" aria-labelledby="benchmark-title">
-        <button class="research-media benchmark-media image-open" type="button" data-image-full="assets/localy-benchmark-full.png" aria-label="Открыть бенчмаркинг в полном размере" aria-haspopup="dialog"><img src="assets/localy-benchmark.png" alt="Бенчмаркинг: экраны и пользовательские сценарии конкурентов"></button>
-        <div class="text-panel research-caption">
-          <h2 id="benchmark-title">1. Погружение в задачу и бенчмаркинг</h2>
-          <p>Разобрал трёх основных конкурентов: «Кавёр», «Invitor» и «InParty». Изучил функциональность приложений, прошёл ключевые пользовательские сценарии и сравнил подходы к поиску компании и организации встреч. Это помогло выявить сильные и слабые стороны существующих решений и определить, какие возможности стоит реализовать в Localy.</p>
-        </div>
-      </section>
-      <section class="research-section comparison" id="comparison" aria-labelledby="comparison-title">
-        <button class="research-media comparison-media comparison-open image-open" type="button" data-image-full="assets/localy-comparison-full.png" aria-label="Открыть таблицу сравнения в полном размере" aria-haspopup="dialog"><img src="assets/localy-comparison.png" alt="Матрица сравнения функций Invitor, InParty и Кавёр"></button>
-        <div class="text-panel research-caption">
-          <h2 id="comparison-title">Сравнение функционала конкурентов</h2>
-          <p>Для более детального анализа систематизировал функции конкурентов и сравнил их по ключевым категориям: регистрация, поиск событий, участие во встречах, общение и создание собственных мероприятий.<br>На основе сравнения составил матрицу функций, которая помогла определить наиболее полезные возможности для реализации в Localy.</p>
-        </div>
-      </section>
-      <section class="research-section feature-matrix" id="feature-matrix" aria-labelledby="matrix-title">
-        <button class="research-media matrix-media image-open" type="button" data-image-full="assets/localy-feature-matrix.png" aria-label="Открыть матрицу функций в полном размере" aria-haspopup="dialog"><img src="assets/localy-feature-matrix.png" alt="Матрица наличия функций у Invitor, InParty и Кавёр"></button>
-        <div class="text-panel research-caption">
-          <h2 id="matrix-title">Сравнение функционала конкурентов</h2>
-          <p>Для более детального анализа систематизировал функции конкурентов и сравнил их по ключевым категориям: регистрация, поиск событий, участие во встречах, общение и создание собственных мероприятий.<br>На основе сравнения составил матрицу функций, которая помогла определить наиболее полезные возможности для реализации в Localy.</p>
-        </div>
-      </section>
-      <section class="research-section journey-map" id="journey-map" aria-labelledby="journey-title">
-        <button class="research-media journey-media image-open" type="button" data-image-full="assets/localy-journey-map.png" data-gallery="assets/localy-cjm-1.png,assets/localy-cjm-2.png,assets/localy-cjm-3.png" aria-label="Открыть карту пути пользователя по частям" aria-haspopup="dialog"><img src="assets/localy-journey-map.png" alt="Карта пути пользователя: действия, эмоции, барьеры и возможности"></button>
-        <div class="text-panel research-caption">
-          <h2 id="journey-title">Сравнение функционала конкурентов</h2>
-          <p>Для более детального анализа систематизировал функции конкурентов и сравнил их по ключевым категориям: регистрация, поиск событий, участие во встречах, общение и создание собственных мероприятий.<br>На основе сравнения составил матрицу функций, которая помогла определить наиболее полезные возможности для реализации в Localy.</p>
-        </div>
-      </section>
-      <section class="pain-section" id="user-pains" aria-labelledby="pains-title">
-        <h2 id="pains-title">Боли пользователей</h2>
-        <div class="pain-grid">
-          <article class="pain-card">
-            <div class="pain-visual interests"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
-            <div class="pain-copy"><h3>Поиск по интересам</h3><p>Людям проще находить компанию для конкретного занятия, чем просто знакомиться. Поиск событий по интересам, категориям, дате и местоположению поможет быстрее находить подходящие встречи.</p></div>
-          </article>
-          <article class="pain-card">
-            <div class="pain-visual transparency"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
-            <div class="pain-copy"><h3>Прозрачность встреч</h3><p>Пользователи охотнее присоединяются к событиям, когда заранее знают все детали. Подробная информация о встрече, организаторе, участниках, месте и времени поможет снизить неопределённость.</p></div>
-          </article>
-          <article class="pain-card">
-            <div class="pain-visual events"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
-            <div class="pain-copy"><h3>Готовые события</h3><p>Присоединиться к уже организованной встрече проще, чем создавать собственную. Лента готовых событий с удобной навигацией позволит быстро выбрать подходящее занятие и подать заявку на участие.</p></div>
-          </article>
-          <article class="pain-card">
-            <div class="pain-visual safety"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
-            <div class="pain-copy"><h3>Безопасность</h3><p>Доверие играет важную роль при встречах с незнакомыми людьми. Верификация пользователей, подтверждённые профили и информация об участниках помогут повысить ощущение безопасности.</p></div>
-          </article>
-          <article class="pain-card">
-            <div class="pain-visual participants"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
-            <div class="pain-copy"><h3>Контроль участников</h3><p>Организаторам важно самостоятельно решать, кто присоединится к их встрече. Система заявок с просмотром профилей, комментариями и возможностью одобрения участников обеспечит контроль над составом группы.</p></div>
-          </article>
-          <article class="pain-card">
-            <div class="pain-visual simplicity"><div class="pain-art"><img src="assets/localy-pain-illustrations.png" alt=""></div></div>
-            <div class="pain-copy"><h3>Простота взаимодействия</h3><p>Чем меньше действий требуется для участия во встрече, тем выше вероятность завершения сценария. Упрощённый путь от поиска события до подачи заявки поможет избежать лишних шагов и переходов.</p></div>
-          </article>
-        </div>
-      </section>
-    </div>
-    <div class="aside-rail">
-      <aside class="case-aside" aria-label="Содержание кейса">
-        <div class="case-aside-inner">
-          <div class="theme-switch" role="group" aria-label="Тема оформления">
-            <button type="button" data-theme-option="light" aria-label="Светлая тема" aria-pressed="true" title="Светлая тема"><img src="assets/case-sun.svg" width="20" height="20" alt=""></button>
-            <button type="button" data-theme-option="dark" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема"><img src="assets/case-moon.svg" width="20" height="20" alt=""></button>
-          </div>
-          <nav class="case-nav" aria-label="Разделы кейса">
-            <a href="#context">Контекст</a>
-            <a href="#structure">Структура</a>
-            <a href="#concept">Концепция</a>
-            <a href="#design-system">Дизайн-система</a>
-            <a href="#render">Отрисовка</a>
-          </nav>
-        </div>
-      </aside>
-    </div>
+    </section>
   </main>
-  <footer class="case-footer"><a href="#">Политика обработки данных</a></footer>
+  <footer><a href="#top">Наверх</a><a href="case-cinemax.html">Следующий кейс: CINEMAX →</a></footer>
   <dialog class="image-viewer" aria-label="Таблица сравнения конкурентов">
     <div class="viewer-toolbar">
       <button type="button" data-zoom="out" aria-label="Уменьшить" title="Уменьшить">−</button>
       <output class="viewer-scale" aria-live="polite">100%</output>
       <button type="button" data-zoom="in" aria-label="Увеличить" title="Увеличить">+</button>
       <button type="button" data-zoom="fit" aria-label="Показать целиком" title="Показать целиком">↔</button>
-      <button type="button" class="viewer-close" aria-label="Закрыть таблицу" title="Закрыть">×</button>
+      <button type="button" class="viewer-close" aria-label="Закрыть изображение" title="Закрыть">×</button>
     </div>
     <div class="viewer-scroll" tabindex="0" aria-label="Полное изображение таблицы">
       <img class="viewer-image" src="assets/localy-comparison-full.png" alt="Полная таблица сравнения функций Invitor, InParty и Кавёр" draggable="false">
     </div>
-    <nav class="viewer-navigation" aria-label="Части карты пути пользователя" hidden>
+    <div class="viewer-navigation" aria-label="Части карты пути пользователя" hidden>
       <button type="button" data-slide="previous" aria-label="Предыдущая часть" title="Предыдущая часть">←</button>
       <output class="viewer-counter" aria-live="polite">1 / 3</output>
       <button type="button" data-slide="next" aria-label="Следующая часть" title="Следующая часть">→</button>
-    </nav>
+    </div>
   </dialog>
+  <script src="case-layout.js"></script>
   <script src="click-sound.js"></script>
   <script src="case-localy.js"></script>
 </body>

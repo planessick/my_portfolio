@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CINEMAX · Даниил Войнов</title>
+  <meta name="description" content="Как я спроектировал мобильное приложение кинотеатра: от выбора фильма и места до билета и доставки еды в зал.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch {}</script>
+  <link rel="stylesheet" href="case-layout.css">
+</head>
+<body id="top">
+  <nav aria-label="Навигация по портфолио">
+    <a href="index.html#panel-work"><img src="assets/case-back.svg" width="16" alt="">Работы</a>
+    <a class="name" href="index.html">Даниил Войнов</a>
+    <a class="contact" style="margin-left:auto;margin-right:18px" href="https://t.me/veytwave">Telegram</a>
+    <button type="button" aria-label="Тёмная тема" title="Тёмная тема"><img width="19" src="assets/case-moon.svg" alt=""></button>
+  </nav>
+  <main>
+    <header>
+      <h1>CINEMAX<span>Приложение кинотеатра с доставкой еды прямо к креслу</span></h1>
+      <p><span>Роль:</span>Продуктовый дизайнер</p>
+    </header>
+    <div class="screens cover">
+      <img src="assets/cinemax/welcome.webp" width="598" height="1266" alt="Приветственный экран CINEMAX" >
+      <img src="assets/cinemax/home.webp" width="598" height="1266" alt="Главная с афишей и доставкой еды" >
+      <img src="assets/cinemax/film.webp" width="598" height="1266" alt="Карточка фильма с трейлером и описанием" >
+    </div>
+    <section class="brief">
+      <h2>Задача</h2>
+      <p>Один зритель знает, на какой фильм хочет пойти. Другой ищет, что посмотреть сегодня рядом с домом. Я хотел, чтобы оба могли быстро найти подходящий сеанс, выбрать места и заказать еду, даже если билет уже куплен.</p>
+      <h2>Решение</h2>
+      <p>Сделал два входа в расписание: через афишу и через список кинотеатров. Оба пути ведут к одной схеме зала. Кинобар доступен и после выбора кресла, и отдельно с главной.</p>
+      <h2>Результат</h2>
+      <p>Собрал интерактивный прототип. В нём можно пройти весь путь от первого входа до электронного билета, а потом вернуться за попкорном и указать, куда его принести.</p>
+    </section>
+    <section>
+      <h2>Моя роль</h2>
+      <p>Я продумал навигацию, нарисовал экраны и связал их в прототип. Больше всего внимания уделил переходам между шагами: что зритель уже выбрал, что ещё может изменить и какую сумму увидит перед оплатой.</p>
+      <p>Для интерфейса выбрал тёмный фон. На нём хорошо видны постеры, а синий цвет оставил для действий и текущего выбора. Он повторяется в фильтрах, расписании и на схеме зала.</p>
+    </section>
+    <section class="research">
+      <h2>Сравнение аналогов</h2>
+      <p>Я разобрал три задачи: как выбрать фильм, получить билет и заказать еду к креслу. За основу взял публичные описания сервисов. В колонке с ограничениями отметил, где, на мой взгляд, зритель может столкнуться с трудностями.</p>
+      <table class="comparison" aria-label="Сравнение сценариев трёх киносетей">
+        <thead><tr><th scope="col">Киносеть</th><th scope="col" class="plus">+ Сильные стороны</th><th scope="col" class="minus">− Ограничения</th><th scope="col">Решение в CINEMAX</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="https://apps.apple.com/ru/app/id1596434376">Монитор</a><small>Афиша и билеты</small></th>
+            <td data-label="+ Сильные стороны">В афише видны ближайшие сеансы. Рейтинг помогает выбрать фильм, когда ещё нет конкретного названия.</td>
+            <td data-label="− Ограничения">Для получения билета по почте важен правильный адрес. При опечатке зритель рискует не найти письмо перед сеансом. <a href="https://kinomonitor.ru/news">Памятка сети</a></td>
+            <td data-label="Решение в CINEMAX">Оставил рейтинг в афише. Для входа в зал вынес QR-код в «Мои заказы» вместе с номером ряда и места.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://karofilm.ru/news/542">КАРО</a><small>Заказ из зала</small></th>
+            <td data-label="+ Сильные стороны">QR-код на столике даёт прямой вход в заказ. Уже во время фильма можно заказать еду к креслу.</td>
+            <td data-label="− Ограничения">Сценарий привязан к оборудованному месту. Даже в одном кинотеатре доставка может работать только в отдельных залах.</td>
+            <td data-label="Решение в CINEMAX">Выбрать кресло можно по билету или вручную. Для этого зрителю не нужно искать и сканировать код в темноте.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://kinoteatr.ru/actions/zakaz-edy-v-zal/">Синема Парк</a><small>Онлайн-бар</small></th>
+            <td data-label="+ Сильные стороны">Кинобар доступен с главной. Можно забрать еду у стойки или дождаться доставки в зале.</td>
+            <td data-label="− Ограничения">По <a href="https://kinoteatr.ru/legal/22/">правилам заказа</a> время получения уточняют после выбора еды. Если зритель спешит к началу фильма, он может слишком поздно узнать, что не успевает.</td>
+            <td data-label="Решение в CINEMAX">В отдельном заказе сначала предлагаю выбрать способ и время получения. Поля для ряда и места нужны только при доставке.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Главный вывод для меня: зритель может быть в зале без билета в своём аккаунте. Поэтому покупку билета и заказ еды я связал через место в зале, но оставил независимыми.</p>
+    </section>
+    <section>
+      <h2>Какие функции вошли в прототип</h2>
+      <p>Разделил функции по тому, что произойдёт, если убрать каждую из них. Без схемы зала нельзя выбрать кресло. Без предложения купить попкорн билет всё равно должен оформляться.</p>
+      <dl class="priorities">
+        <dt>01 / Купить билет</dt>
+        <dd>Афиша и список кинотеатров, расписание, выбор мест и тарифа, оплата и QR-код. Это основной путь, который можно пройти без заказа еды.</dd>
+        <dt>02 / Заказать еду отдельно</dt>
+        <dd>Ключевая функция проекта. Зритель сам выбирает, откуда взять данные о кресле, когда принести заказ и нужен ли вообще курьер.</dd>
+        <dt>03 / Уточнить выбор</dt>
+        <dd>Фильтры, трейлер, настройка комбо и списание баллов доступны там, где влияют на решение. Ни один из этих шагов не обязателен для покупки билета.</dd>
+      </dl>
+    </section>
+    <section class="research">
+      <h2>User flow: от афиши до кресла</h2>
+      <p>В расписание можно попасть через фильм или кинотеатр. Дальше оба пути сходятся на выборе места. Для тех, кто уже в зале, есть короткий путь с главной прямо в кинобар.</p>
+      <div class="routes">
+        <details name="cinemax-flow">
+          <summary><span>01</span>Вход и выбор города</summary>
+          <ol>
+            <li>Вход<span>Ввести номер телефона и подтвердить его кодом из СМС. На стартовом экране также можно продолжить без входа.</span></li>
+            <li>Город<span>Выбрать город из списка. Позже его можно сменить в шапке главной.</span></li>
+            <li>Главная<span>Открыть афишу, перейти к кинотеатрам или заказать еду в зал.</span></li>
+          </ol>
+          <img src="assets/cinemax/welcome.webp" width="598" height="1266" alt="Вход по телефону" fetchpriority="low">
+        </details>
+        <details name="cinemax-flow" open>
+          <summary><span>02</span>Афиша, поиск и фильтры</summary>
+          <ol>
+            <li>Афиша<span>Сравнить фильмы в прокате и посмотреть будущие премьеры. Для полного списка открыть «Смотреть все».</span></li>
+            <li>Поиск по названию<span>Ввести часть названия. Если совпадений нет, исправить запрос или очистить поле.</span></li>
+            <li>Фильтры<span>Выбрать жанры, возраст и доступность по Пушкинской карте. Применить условия или сбросить их.</span></li>
+            <li>Сортировка<span>Упорядочить выдачу по рейтингу или популярности и открыть фильм.</span></li>
+          </ol>
+          <img src="assets/cinemax/filters.webp" width="598" height="1266" alt="Фильтры в афише" fetchpriority="low">
+        </details>
+        <details name="cinemax-flow">
+          <summary><span>03</span>Карточка фильма и расписание</summary>
+          <ol>
+            <li>О фильме<span>Проверить возраст, жанр и длительность. В подробностях посмотреть трейлер, прочитать сюжет и узнать, кто в ролях.</span></li>
+            <li>Дата<span>Выбрать день. В расписании под фильмом сравнить кинотеатры, время начала и цены.</span></li>
+            <li>Нет подходящего показа<span>Если нужной площадки нет в списке на эту дату, проверить соседний день или выбрать другой кинотеатр.</span></li>
+            <li>Сеанс<span>Нажать на время под названием кинотеатра и перейти к схеме зала.</span></li>
+          </ol>
+          <img src="assets/cinemax/schedule.webp" width="598" height="1266" alt="Расписание фильма по кинотеатрам" fetchpriority="low">
+        </details>
+        <details name="cinemax-flow">
+          <summary><span>04</span>Поиск по кинотеатру</summary>
+          <ol>
+            <li>Кинотеатры<span>Найти площадку по названию, проверить адрес в списке или открыть карту.</span></li>
+            <li>Афиша площадки<span>Открыть кинотеатр, выбрать дату и проверить, есть ли нужный фильм в расписании.</span></li>
+            <li>Фильма нет<span>Сменить день или вернуться к карточке фильма и сравнить показы в других кинотеатрах.</span></li>
+            <li>Фильм есть<span>Сравнить сеансы по времени и цене, выбрать показ.</span></li>
+          </ol>
+          <img src="assets/cinemax/venue.webp" width="598" height="1266" alt="Расписание выбранного кинотеатра" fetchpriority="low">
+        </details>
+        <details name="cinemax-flow">
+          <summary><span>05</span>Места и типы билетов</summary>
+          <ol>
+            <li>Зал<span>Сориентироваться по экрану и номерам рядов. Если нет мест рядом, сменить время или дату над схемой.</span></li>
+            <li>Кресло<span>Нажать на свободное место и выбрать взрослый или студенческий билет. Для второго зрителя повторить выбор.</span></li>
+            <li>Проверка<span>Сверить номера мест, тарифы и сумму. Лишнее место можно удалить отдельно.</span></li>
+            <li>Продолжение<span>Добавить еду к билетам или пропустить кинобар и перейти к оплате.</span></li>
+          </ol>
+          <img src="assets/cinemax/selected.webp" width="598" height="1266" alt="Выбор двух мест" fetchpriority="low">
+        </details>
+        <details name="cinemax-flow">
+          <summary><span>06</span>Кинобар и доставка</summary>
+          <ol>
+            <li>Вход в заказ<span>Из покупки билета перейти в меню. Если билет уже есть, открыть доставку на главной и выбрать кинотеатр.</span></li>
+            <li>Самовывоз или доставка<span>Для самовывоза кресло не нужно. Для доставки выбрать билет либо ввести зал, ряд и место вручную.</span></li>
+            <li>Время<span>Выбрать доставку по готовности или через 15, 30, 45 либо 60 минут.</span></li>
+            <li>Меню и корзина<span>Переключаться между комбо, попкорном, напитками и снеками. Выбрать размер, вкус или состав набора, изменить количество и проверить сумму.</span></li>
+          </ol>
+          <img src="assets/cinemax/delivery.webp" width="598" height="1266" alt="Выбор способа получения" fetchpriority="low">
+        </details>
+        <details name="cinemax-flow">
+          <summary><span>07</span>Оплата и получение заказа</summary>
+          <ol>
+            <li>Состав заказа<span>Сверить билеты, еду и способ получения. При наличии промокода ввести его или проверить доступные баллы.</span></li>
+            <li>Оплата<span>Выбрать СБП или банковскую карту, отметить обязательные согласия и проверить итоговую сумму.</span></li>
+            <li>Мои заказы<span>После подтверждения открыть «Билеты» для прохода по QR-коду. Проверить зал, ряд и место.</span></li>
+            <li>Еда и напитки<span>В соседней вкладке найти заказ, открыть его состав и проверить статус.</span></li>
+          </ol>
+          <img src="assets/cinemax/ticket.webp" width="598" height="1266" alt="Билет с кодом для входа" fetchpriority="low">
+        </details>
+        <details name="cinemax-flow">
+          <summary><span>08</span>Профиль и бонусы</summary>
+          <ol>
+            <li>Карта лояльности<span>Посмотреть баланс баллов и штрихкод карты.</span></li>
+            <li>Личные настройки<span>В профиле собраны личные данные, доставка еды, уведомления и способы оплаты.</span></li>
+            <li>История и помощь<span>Отсюда доступны история операций, поддержка и информация о приложении.</span></li>
+          </ol>
+          <img src="assets/cinemax/profile.webp" width="598" height="1266" alt="Профиль и карта лояльности" fetchpriority="low">
+        </details>
+      </div>
+    </section>
+    <div class="screens ">
+      <video class="scenario" width="598" height="1266" poster="assets/cinemax/filters.webp" src="assets/cinemax/filters.mp4" muted loop playsinline controls preload="none" aria-label="Жанр, возраст и Пушкинская карта"></video>
+      <img src="assets/cinemax/search.webp" width="598" height="1266" alt="Результаты поиска по названию" loading="lazy">
+      <img src="assets/cinemax/empty.webp" width="598" height="1266" alt="Пустая выдача с подсказкой" loading="lazy">
+    </div>
+    <section>
+      <h2>Как найти фильм</h2>
+      <p>На главной разделил фильмы на те, что уже идут, и будущие премьеры. Если название известно, достаточно начать печатать. Если поиск ничего не находит, приложение предлагает проверить запрос.</p>
+      <p>Для тех, кто ещё выбирает, собрал в одном окне жанры, возрастные ограничения и фильтр по Пушкинской карте. Из афиши можно открыть трейлер, прочитать сюжет и посмотреть актёрский состав.</p>
+    </section>
+    <div class="screens ">
+      <img src="assets/cinemax/cinemas.webp" width="598" height="1266" alt="Список кинотеатров с адресами" loading="lazy">
+      <img src="assets/cinemax/venue.webp" width="598" height="1266" alt="Сеансы в выбранном кинотеатре" loading="lazy">
+      <img src="assets/cinemax/schedule.webp" width="598" height="1266" alt="Расписание фильма в разных кинотеатрах" loading="lazy">
+    </div>
+    <section>
+      <h2>Сначала кинотеатр или сначала фильм?</h2>
+      <p>Когда важнее место, зритель выбирает кинотеатр по адресу и сравнивает фильмы на нужную дату. Если он уже решил, что посмотреть, расписание в карточке фильма показывает сразу несколько площадок.</p>
+      <p>В обоих случаях время и цена стоят рядом. Так можно сравнить сеансы до того, как откроешь зал.</p>
+    </section>
+    <div class="screens pair">
+      <img src="assets/cinemax/seats.webp" width="598" height="1266" alt="Схема зала со свободными местами" loading="lazy">
+      <video class="scenario" width="598" height="1266" poster="assets/cinemax/selected.webp" src="assets/cinemax/selected.mp4" muted loop playsinline controls preload="none" aria-label="Выбранное место и стоимость билета"></video>
+    </div>
+    <section>
+      <h2>Где сесть и сколько это стоит</h2>
+      <p>Над схемой зала оставил дату и время. Если удобные места заняты, можно переключить сеанс на этом же экране. Дуга сверху показывает, где экран, а подписи по бокам помогают найти ряд.</p>
+      <p>После нажатия на свободное кресло появляется выбор типа билета. Выбранные места собираются под схемой: у каждого видны ряд, номер и тариф. Отдельное место можно убрать, не сбрасывая остальные.</p>
+    </section>
+    <div class="screens ">
+      <video class="scenario" width="598" height="1266" poster="assets/cinemax/combo.webp" src="assets/cinemax/combo.mp4" muted loop playsinline controls preload="none" aria-label="Настройка состава комбо"></video>
+      <img src="assets/cinemax/pay.webp" width="598" height="1266" alt="Способ оплаты и итоговая сумма" loading="lazy">
+      <img src="assets/cinemax/success.webp" width="598" height="1266" alt="Подтверждение покупки" loading="lazy">
+    </div>
+    <section>
+      <h2>Попкорн по пути к оплате</h2>
+      <p>После выбора билета можно пропустить кинобар или собрать комбо. Например, выбрать вкус попкорна и напиток. Цена набора видна на кнопке добавления.</p>
+      <p>Перед оплатой билет и еда показаны отдельно, а итоговая сумма остаётся на кнопке внизу. Здесь же можно списать баллы и выбрать между СБП и банковской картой.</p>
+    </section>
+    <div class="screens ">
+      <img src="assets/cinemax/delivery.webp" width="598" height="1266" alt="Выбор способа получения заказа" loading="lazy">
+      <video class="scenario" width="598" height="1266" poster="assets/cinemax/popcorn.webp" src="assets/cinemax/popcorn.mp4" muted loop playsinline controls preload="none" aria-label="Выбор размера попкорна"></video>
+      <img src="assets/cinemax/bar.webp" width="598" height="1266" alt="Заказ еды без покупки билета" loading="lazy">
+    </div>
+    <section>
+      <h2>Если билет уже на руках</h2>
+      <p>Представил, что зритель уже в зале и решил заказать еду. Поэтому вынес доставку на главную. В этом сценарии сначала нужно выбрать, как получить заказ: забрать у стойки или дождаться доставки к креслу.</p>
+      <p>Для доставки можно выбрать сеанс из своих билетов или вручную указать зал, ряд и место. Так заказать еду может и тот, кому билет купил друг.</p>
+    </section>
+    <div class="screens pair">
+      <img src="assets/cinemax/ticket.webp" width="598" height="1266" alt="Электронный билет с QR-кодом" loading="lazy">
+      <img src="assets/cinemax/orders.webp" width="598" height="1266" alt="Заказы еды и напитков" loading="lazy">
+    </div>
+    <section>
+      <h2>Что остаётся после покупки</h2>
+      <p>В «Моих заказах» разделил билеты и еду на две вкладки. На входе зритель открывает QR-код и видит над ним зал, ряд и место. В соседней вкладке можно проверить статус заказа из кинобара.</p>
+    </section>
+    <section class="research">
+      <h2>Что проверить на звонке</h2>
+      <p>Для юзабилити-теста я выбрал ситуацию, в которой билет находится у другого человека. Попрошу участника показать экран и проговаривать, что он собирается сделать. Не буду подсказывать, где искать нужный переключатель.</p>
+      <figure class="call">
+        <div class="share">
+          <span class="share-label">CINEMAX · Прототип</span>
+          <video class="scenario" src="assets/cinemax/address.mp4" poster="assets/cinemax/delivery.webp" width="598" height="1266" aria-label="Выбор места доставки вручную" muted loop playsinline controls preload="none"></video>
+          <div class="cameras">
+            <div class="camera"><span aria-hidden="true">ДВ</span><small>Даниил</small></div>
+            <div class="camera"><span aria-hidden="true">У</span><small>Участник</small></div>
+          </div>
+        </div>
+        <figcaption>Макет звонка для проверки сценария доставки в зал.</figcaption>
+      </figure>
+    </section>
+    <section class="brief">
+      <h2>Задание для участника</h2>
+      <p>«Друг купил билеты на двоих. Вы уже в зале № 2, ваш ряд 5, место 6. Закажите солёный попкорн к своему креслу. Перед оплатой покажите, куда его принесут».</p>
+      <h2>Возможная ошибка</h2>
+      <p>На экране доставки по умолчанию открыты «Данные из билета». Если в списке есть другой сеанс, зритель может выбрать его по привычке и отправить заказ не в тот зал. Подпись «Ввод вручную» не говорит, что так можно указать своё кресло без билета в аккаунте.</p>
+      <h2>Как проверю гипотезу</h2>
+      <p>Отмечу первое действие на экране доставки, попытки вернуться назад и просьбы о помощи. Задание выполнено, если без подсказки участник укажет правильные зал, ряд и место и сможет проверить их до оплаты.</p>
+      <h2>Вариант для повторной проверки</h2>
+      <p>Если участники пропустят ручной ввод, попробую заменить «Ввод вручную» на «Указать место» и добавить строку «Зал 2 · Ряд 5 · Место 6» над кнопкой оплаты. На том же задании сравню, как часто зрители доходят до оплаты с верным адресом без помощи.</p>
+    </section>
+    <section>
+      <h2>Прототип в действии</h2>
+      <p>В записи показываю оба сценария: сначала покупаю билет с комбо, затем оформляю отдельный заказ в зал.</p>
+    </section>
+    <div class="demo"><video width="598" height="1266" controls playsinline muted preload="none" poster="assets/cinemax/welcome.webp" src="assets/cinemax-scenarios.mp4" aria-label="Запись прототипа CINEMAX"></video></div>
+  </main>
+  <footer><a href="#top">Наверх</a><a href="case-localy.html">Следующий кейс: Localy →</a></footer>
+  <script src="case-layout.js"></script>
+  <script>
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const clips = document.querySelectorAll('.scenario');
+    function syncClip(clip) {
+      const visible = clip.hasAttribute('data-visible') && !document.hidden;
+      if (!visible || motion.matches || clip.hasAttribute('data-paused')) {
+        clip.pause();
+      } else {
+        clip.play().catch(error => {
+          if (error.name !== 'AbortError') clip.controls = true;
+        });
+      }
+    }
+    const playback = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-visible', entry.intersectionRatio >= .35);
+        syncClip(entry.target);
+      }
+    }, { threshold: .35 });
+    clips.forEach(clip => {
+      clip.controls = motion.matches;
+      clip.tabIndex = 0;
+      function togglePlayback() {
+        if (clip.controls) return;
+        clip.toggleAttribute('data-paused', !clip.paused);
+        syncClip(clip);
+      }
+      clip.addEventListener('click', togglePlayback);
+      clip.addEventListener('keydown', event => {
+        if (clip.controls || ![' ', 'Enter'].includes(event.key)) return;
+        event.preventDefault();
+        togglePlayback();
+      });
+      clip.addEventListener('play', () => { clip.title = 'Приостановить'; });
+      clip.addEventListener('pause', () => { clip.title = 'Воспроизвести'; });
+      playback.observe(clip);
+    });
+    document.addEventListener('visibilitychange', () => clips.forEach(syncClip));
+    motion.addEventListener('change', () => clips.forEach(clip => {
+      clip.controls = motion.matches;
+      syncClip(clip);
+    }));
+  </script>
+</body>
+</html>

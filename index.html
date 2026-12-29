@@ -6,50 +6,147 @@
   <meta name="description" content="Портфолио Даниила Войнова, продуктового дизайнера.">
   <title>Даниил Войнов — продуктовый дизайнер</title>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  <link rel="stylesheet" href="site-header.css">
+  <link rel="stylesheet" href="project-card.css">
   <style>
     :root { color-scheme: light; --bg: #fff; --text: #171717; --muted: #737d82; --line: #e8ebea; --accent: #217967; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'IBM Plex Mono', monospace; -webkit-font-smoothing: antialiased; }
-    main { width: min(100% - 48px, 620px); margin: 0 auto; padding: 44px 0 80px; }
-    .profile { text-align: center; }
-    .profile-media { display: flex; align-items: center; justify-content: center; }
-    .portrait { width: 168px; height: auto; display: block; animation: arrive .8s both; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-    @media (hover: hover) { .portrait:hover { transform: translateY(-5px) rotate(-2deg); } }
-    h1 { margin: 22px 0 9px; font-size: 24px; line-height: 1.2; font-weight: 600; animation: arrive .8s .08s both; }
-    .role { margin: 0; color: var(--muted); font: 15px/1.55 'IBM Plex Mono', monospace; animation: arrive .8s .16s both; }
-    nav { position: relative; display: flex; justify-content: space-between; gap: 12px; margin: 68px -16px 0; animation: arrive .8s .24s both; }
-    a { color: #a4acaf; font-size: 15px; text-decoration: none; }
-    nav a { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: transparent; transition: color .2s ease; }
-    nav a[data-active], nav a:focus-visible { color: #59646a; }
-    .nav-highlight { position: absolute; top: 0; left: 0; height: 52px; width: 0; border-radius: 999px; background: #edf0ef; box-shadow: 0 2px 6px rgba(0, 0, 0, .06), inset 0 0 0 1px rgba(0, 0, 0, .045); opacity: 0; pointer-events: none; transition: transform .42s cubic-bezier(.22, 1, .36, 1), width .42s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
-    nav[data-highlight] .nav-highlight { opacity: 1; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    main { width: min(100% - 48px, 720px); margin: 0 auto; padding: 96px 0 80px; }
+    .profile {
+      position: relative; left: 50%; translate: -50% 0; width: min(940px, 100vw - 48px);
+      text-align: center; font: 16px/1.4 var(--sans);
+    }
+    .profile h1 {
+      margin: 0 auto 34px; width: min(390px, 44%); padding-top: 12px;
+      animation: arrive .7s both;
+    }
+    .profile h1 svg { display: block; width: 100%; }
+    .role { margin: auto; max-width: 350px; text-wrap: balance; animation: arrive .7s .1s both; }
+    .snapshots { position: absolute; inset: 0; pointer-events: none; }
+    .snapshots button {
+      position: absolute; width: 14%; aspect-ratio: 1; overflow: hidden;
+      background: color-mix(in srgb, var(--text) 8%, var(--bg));
+      border-radius: 13px; border: 0; padding: 0; cursor: zoom-in; pointer-events: auto;
+      rotate: var(--tilt); animation: arrive .65s var(--delay) backwards;
+      transition: rotate .35s ease, translate .35s ease;
+    }
+    .snapshots button:nth-child(1) { left: 2%; top: 8%; --tilt: -11deg; --delay: .14s; }
+    .snapshots button:nth-child(2) { left: 11%; top: 43%; --tilt: 7deg; --delay: .24s; }
+    .snapshots button:nth-child(3) { right: 3%; top: 33%; --tilt: 11deg; --delay: .3s; }
+    .snapshots button:nth-child(4) { right: 12%; top: 2%; --tilt: -6deg; --delay: .2s; }
+    .snapshots button:nth-child(even) { background: color-mix(in srgb, var(--text) 13%, var(--bg)); }
+    .snapshots img, .photo-view img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    html:has(.photo-view[open]) { overflow: hidden; }
+    .photo-view {
+      position: fixed; inset: 0; margin: auto; padding: 0; border: 0;
+      width: calc(min(94%, 94dvh) / 1.5); max-width: none; max-height: none;
+      aspect-ratio: 1; border-radius: 20px;
+      overflow: visible; cursor: zoom-out;
+    }
+    .photo-view img { border-radius: inherit; }
+    .photo-view::backdrop { background: transparent; }
+    .photo-dim { position: fixed; inset: 0; background: #08090b99; backdrop-filter: blur(8px); z-index: 120; pointer-events: none; }
+    .photo-close {
+      position: absolute; top: 0; left: calc(100% + 4px); width: 44px; height: 44px;
+      border: none; padding: 0; background: transparent; color: white;
+      opacity: .85; cursor: pointer; transition: opacity .2s ease;
+    }
+    .photo-close:hover, .photo-close:focus-visible { opacity: .95; }
+    .photo-close::before, .photo-close::after {
+      content: ""; position: absolute; inset: 0; margin: auto;
+      width: 20px; height: 2px; background: currentColor; transform: rotate(45deg);
+    }
+    .photo-close::after { transform: rotate(-45deg); }
+    .profile-links { display: flex; justify-content: center; gap: 26px; margin-top: 32px; animation: arrive .7s .36s both; }
+    @media (min-width: 821px) {
+      .profile { display: flex; flex-direction: column; justify-content: center; min-height: clamp(400px, 47vh, 500px); }
+      .profile .role { margin-block: 0; }
+      .snapshots { inset-block: 9%; }
+    }
+    .profile-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font: 14px var(--mono); }
+    .profile-links a:hover { color: var(--text); }
+    @media (hover: hover) {
+      .snapshots button:hover { rotate: 0deg; translate: 0 -7px; z-index: 2; }
+    }
+    @media (max-width: 820px) {
+      .profile h1 { width: min(360px, 96%); padding-top: 0; }
+      .snapshots { position: relative; width: min(360px, 96%); aspect-ratio: 2.45; margin: 26px auto 0; }
+      .snapshots button { width: 26%; }
+      .snapshots button:nth-child(1) { top: 4%; }
+      .snapshots button:nth-child(2) { left: 21%; top: 31%; }
+      .snapshots button:nth-child(3) { top: 13%; }
+      .snapshots button:nth-child(4) { right: 22%; top: 2%; }
+    }
+    @media (max-width: 480px) {
+      .profile { font-size: 15px; }
+      .profile-links { gap: 14px; }
+      .profile-links a { font-size: 13px; }
+    }
+    @media (max-width: 360px) {
+      .profile-links { gap: 9px; }
+    }
+    a { color: inherit; font-size: 15px; text-decoration: none; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    :root { --section-offset: 88px; }
+    .portfolio-section { scroll-margin-top: var(--section-offset); }
+    #panel-about { min-height: calc(100lvh - var(--section-offset)); }
+    .portfolio-section + .portfolio-section { margin-top: 100px; }
+    .section-title { margin: 0 0 22px; color: var(--muted); font: 500 14px/1.4 var(--mono); }
+    [data-theme="dark"] { color-scheme: dark; --bg: #171719; --text: #fafafa; --muted: #b9b9be; --line: #39393c; }
+    [data-theme="dark"] :is(.experience-summary,.experience-list,.experience-title,.about-copy,.film-mobile-title,.about-meta,.music-item figcaption span) { color: var(--muted); }
     a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    .bio { margin: 32px 0 0; color: #687478; font-size: 16px; line-height: 1.65; animation: arrive .8s .32s both; }
     .explore { margin-top: 72px; }
-    .tabs { position: relative; display: flex; flex-wrap: wrap; gap: 24px; }
-    .tab { padding: 8px 0; border: 0; background: none; color: #9da5a6; font: 20px/1.2 'IBM Plex Mono', monospace; cursor: pointer; transition: color .24s ease; }
-    .tab:hover, .tab[aria-selected="true"] { color: var(--text); }
-    .tab[aria-selected="true"] { font-weight: 400; }
-    .tab:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    .tab-panel { min-height: 614px; margin-top: 24px; animation: reveal .32s ease both; }
-    #panel-experience { width: 100%; }
-    .project-list { display: grid; gap: 80px; padding-top: 8px; position: relative; left: 50%; transform: translateX(-50%); width: min(920px, 100vw - 48px); }
-    .tab-panel[hidden] { display: none; }
-    .project-link { display: block; min-width: 0; color: var(--text); }
-    .project-visual {
-      display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; border-radius: 8px;
-      background: #f7f7f7; height: clamp(520px, 78vw, 720px);
+    body { overflow-x: clip; }
+    .store { width: 88%; background: white; color: #141414; border-radius: 12px; overflow: hidden; font: 14px var(--sans); box-shadow: 0 10px 38px #0001; }
+    .store-nav { display: flex; align-items: center; gap: 5%; padding: 2% 5%; }
+    .store-nav b { font-size: 32px; font-weight: 900; }
+    .store-nav span:last-child { margin-left: auto; }
+    .store-banner { display: grid; grid-template-columns: 1fr 1fr; background: #e0f566; }
+    .store-copy { display: grid; gap: 14px; padding: 14% 10%; align-content: center; }
+    .store-copy strong { font-size: 54px; line-height: 1; }
+    .store-copy b { font-size: 22px; margin-top: 20px; }
+    .store-photo { background: url('assets/about-music-collection.png') right top / 200% 200%; aspect-ratio: 1; align-self: stretch; min-width: 0; }
+    @media (max-width: 800px) {
+      .store-copy strong { font-size: 36px; }
+      .store-copy { gap: 8px; }
     }
-    .project-image { display: block; width: 90%; }
-    .project-video { display: block; height: 88%; width: auto; aspect-ratio: 598 / 1266; border-radius: 16.4% / 7.75%; }
     @media (max-width: 640px) {
-      .project-visual { height: min(142vw, 620px); }
-      .project-image { width: auto; height: 88%; clip-path: inset(0 33.6%); }
+      .store { width: min(80%, 300px); }
+      .store-nav b { font-size: 24px; }
+      .store-nav span:not(:last-child), .store-copy small { display: none; }
+      .store-banner { grid-template-columns: 1fr; }
+      .store-photo { grid-row: 1; width: 100%; }
+      .store-copy { padding: 7%; }
+      .store-copy strong { font-size: 28px; }
+      .store-copy b { margin-top: 0; font-size: 18px; }
     }
-    .project-title { margin: 14px 0 4px; font-size: 17px; font-weight: 600; line-height: 1.35; }
-    .project-description { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
-    .experience { padding: 0 0 32px; font: 15px/1.6 'IBM Plex Mono', monospace; color: var(--text); }
-    .experience + .experience { padding-top: 32px; border-top: 1px solid var(--line); }
+    .project-list { display: grid; gap: 80px; padding-top: 8px; }
+    .project-meta { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 12px; margin-bottom: 32px; font: 15px/1.35 var(--sans); color: var(--muted); }
+    .project-icon { width: 44px; height: 44px; background: var(--line); border-radius: 13px; overflow: hidden; }
+    .project-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .project-meta b { display: block; color: var(--text); font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+    .project-list .project-visual { border-radius: 18px; }
+    .project-list .project-title { margin: 16px 0 7px; }
+    @media (min-width: 641px) {
+      .project-list .project-visual { height: auto; aspect-ratio: 3 / 2; }
+      .project-list .project-image { width: 87%; }
+    }
+    @media (max-width: 560px) {
+      .project-meta { grid-template-columns: 40px 1fr; gap: 8px 10px; font-size: 14px; margin-bottom: 18px; }
+      .project-icon { width: 40px; height: 40px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .project-link.awaiting-scroll:not(:focus) { opacity: 0; }
+      .project-link.arriving { animation: project-arrive .78s cubic-bezier(.2,.7,.2,1) backwards; }
+      @keyframes project-arrive {
+        from { opacity: 0; transform: translateY(36px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    .experience { padding-bottom: 20px; font: 15px/1.6 'Inter', sans-serif; color: var(--text); }
+    .experience + .experience { padding-top: 20px; border-top: 1px solid var(--line); }
     .experience-heading { margin: 0; font: inherit; }
     .experience-toggle { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
     .experience-company { font-weight: 600; }
@@ -69,221 +166,217 @@
     .experience-list li { position: relative; padding-left: 20px; }
     .experience-list li::before { content: ''; position: absolute; left: 2px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: #a4afac; }
     .about-copy { margin: 0; color: #687478; font-size: 16px; line-height: 1.65; }
-    .about-intro { max-width: 580px; color: var(--text); font-size: 20px; line-height: 1.5; }
-    .interests-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 30px; }
-    .interest { display: flex; align-items: baseline; gap: 16px; min-width: 0; padding: 18px 0; border-top: 1px solid var(--line); }
-    .interest-number { flex: 0 0 auto; color: #a0aaa6; font-size: 11px; }
-    .interest-name { color: var(--text); font-size: 16px; line-height: 1.4; transition: transform .35s cubic-bezier(.22, 1, .36, 1), color .25s ease; }
-    @media (hover: hover) { .interest:hover .interest-name { color: #217967; transform: translateX(5px); } }
-    @media (max-width: 480px) { .interests-grid { gap: 0 16px; } .interest { gap: 8px; padding: 15px 0; } .interest-name { font-size: 13px; } }
     .about-story { margin-top: 44px; }
-    .film-strip { position: relative; left: 50%; width: min(1120px, calc(100vw - 48px)); translate: -50% 0; display: flex; justify-content: center; align-items: flex-start; padding: 32px 12px 30px; }
-    .film-frame { position: relative; flex: 0 0 29%; min-width: 0; margin: 0; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
-    .film-frame + .film-frame { margin-left: -5%; }
-    .film-frame:nth-child(1) { margin-top: 16px; transform: rotate(-7deg); }
-    .film-frame:nth-child(2) { margin-top: 4px; transform: rotate(4deg); }
-    .film-frame:nth-child(3) { margin-top: 20px; transform: rotate(-3deg); }
-    .film-frame:nth-child(4) { margin-top: 6px; transform: rotate(7deg); }
-    .film-image { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; border-radius: 18px; background: #f4f4f4; box-shadow: 0 8px 22px rgba(0, 0, 0, .13); }
-    .film-frame figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .film-mobile-title { display: none; }
-    .film-cursor { position: fixed; z-index: 100; top: 0; left: 0; max-width: calc(100vw - 24px); padding: 10px 15px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 12px; background: rgba(248, 250, 249, .72); color: #1d2724; box-shadow: 0 8px 26px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); font-size: 12px; font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; scale: .94; transition: opacity .22s ease, scale .3s cubic-bezier(.22, 1, .36, 1); }
-    .film-cursor[data-visible] { opacity: 1; scale: 1; }
-    @media (hover: hover) and (pointer: fine) { .film-frame, .film-frame * { cursor: none; } }
-    @media (hover: hover) { .film-frame:hover { z-index: 1; transform: translateY(-7px) rotate(0); } }
-    @media (max-width: 600px) {
-      .film-strip { flex-wrap: wrap; padding: 12px 8px 26px; }
-      .film-frame { flex-basis: 50%; }
-      .film-frame:nth-child(odd) { margin-left: 0; }
-      .film-image { border-radius: 12px; }
-    }
-    .film-frame[aria-pressed="true"] { z-index: 1; transform: translateY(-6px); }
-    @media (hover: none) { .film-mobile-title { display: block; min-height: 24px; margin: 0; text-align: center; color: #687478; font-size: 13px; } }
-    .about-photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #f1f2f1; }
-    .about-meta { display: flex; justify-content: space-between; gap: 16px; margin: 12px 0 0; color: #929c9a; font-size: 12px; line-height: 1.5; }
-    .about-story h2 { margin: 24px 0 10px; font-size: 19px; line-height: 1.35; font-weight: 500; }
-    .about-story .about-copy { max-width: 570px; }
-    .music-grid { position: relative; left: 50%; width: min(1080px, calc(100vw - 32px)); translate: -50% 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 18px 0 16px; margin-top: 24px; }
-    .music-item { min-width: 0; margin: 0; }
-    .music-item:nth-child(even) { margin-top: 34px; }
-    .music-item:nth-child(1) { --album-art: url('assets/music-cover-01.jpg'); }
-    .music-item:nth-child(2) { --album-art: url('assets/music-cover-02.jpg'); }
-    .music-item:nth-child(3) { --album-art: url('assets/music-cover-03.jpg'); }
-    .music-item:nth-child(4) { --album-art: url('assets/music-cover-04.jpg'); }
-    .music-art { display: block; position: relative; isolation: isolate; width: 78%; padding: 0; border: 0; background: transparent; cursor: pointer; }
-    .music-art::before { content: ''; position: absolute; z-index: -1; top: 5%; left: 15%; width: 90%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #151918 0 2%, #eee 2.5% 3.5%, transparent 4%), linear-gradient(rgba(0, 0, 0, .14), rgba(0, 0, 0, .14)), var(--album-art) center / cover; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
-    .music-cover { display: block; width: 100%; aspect-ratio: 1; border-radius: 8px; object-fit: cover; }
-    .music-item figcaption { width: 90%; margin-top: 12px; font-size: 12px; line-height: 1.45; }
-    .music-item figcaption span { display: block; color: #84908c; margin-top: 4px; }
-    .music-art[aria-pressed="true"]::before { transform: translateX(25%) rotate(45deg); }
-    @media (hover: hover) { .music-art:hover::before, .music-art:focus-visible::before { transform: translateX(25%) rotate(45deg); } }
-    @media (max-width: 600px) { .music-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .music-item:nth-child(even) { margin-top: 24px; } }
-    @keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .about-story h2 { font-size: 19px; font-weight: 500; text-align: center; }
+    .orbit { position: relative; isolation: isolate; aspect-ratio: 1.35; touch-action: pan-y; cursor: grab; user-select: none; }
+    .orbit:active { cursor: grabbing; }
+    .orbit img, .orbit canvas { position: absolute; pointer-events: none; }
+    .orbit canvas { inset: 0; width: 100%; height: 100%; opacity: .21; }
+    .orbit-portrait { height: 55%; top: 24%; left: 50%; transform: translateX(-50%); z-index: 50; }
+    .satellite { top: 0; left: 0; width: 13%; border-radius: 8%; box-shadow: 0 5px 14px #0002; }
+    .satellite:nth-of-type(odd) { width: 15%; }
+    .orbit .satellite { pointer-events: auto; cursor: zoom-in; }
+    html:has(.cover-view[open]) { overflow: hidden; }
+    .cover-view { padding: 0; border: 0; background: transparent; overflow: visible; color: white; text-align: center; cursor: zoom-out; }
+    .cover-view::backdrop { background: rgb(10 10 14 / 76%); backdrop-filter: blur(12px); transition: opacity .25s; }
+    .cover-view.closing::backdrop { opacity: 0; }
+    .cover-view img { display: block; width: auto; height: auto; max-width: 80vw; max-height: 68dvh; margin: auto; border-radius: 4%; }
+    .cover-view p { margin: 16px 0 0; font-size: 18px; font-weight: 600; }
+    .cover-view span { display: block; margin-top: 5px; font-size: 15px; font-weight: 400; color: #ddd; }
+    .cover-view button { position: absolute; right: -12px; bottom: 100%; background: transparent; color: white; font: 24px/44px Arial; width: 44px; padding: 0; border: 0; cursor: pointer; }
+    @media (max-width: 600px) { .orbit { aspect-ratio: 1.1; } }
     @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    @media (max-width: 480px) { main { padding-top: 24px; padding-bottom: 48px; } .portrait { width: 142px; } h1 { margin-top: 16px; } nav { margin-top: 30px; gap: 8px; } .bio { margin-top: 24px; font-size: 15px; } .explore { margin-top: 48px; } .tab { min-height: 44px; font-size: 18px; } .tab-panel { min-height: 384px; margin-top: 16px; } .project-list { gap: 56px; } .project-description { font-size: 14px; } }
-    @media (max-width: 480px) {
-      nav { margin-inline: -12px; }
-      nav a { padding-inline: 12px; color: #606b70; }
-      .tabs { justify-content: space-between; gap: 8px; }
-      .tab:not([aria-selected="true"]) { color: #687478; }
-      .experience-toggle { min-height: 44px; align-items: center; }
-      .explore { scroll-margin-top: 16px; }
+    @media (max-width: 880px) {
+      :root { --section-offset: 80px; }
     }
-    @media (max-width: 360px) { .tab { font-size: 15px; } }
-    @media (max-width: 480px) { .experience { font-size: 14px; } .experience + .experience { padding-top: 28px; } .experience { padding-bottom: 28px; } }
+    @media (max-width: 700px) {
+      :root { --section-offset: 112px; }
+      .portfolio-section + .portfolio-section { margin-top: var(--section-offset); }
+    }
+    @media (max-width: 480px) { main { padding-top: 56px; padding-bottom: 48px; } .explore { margin-top: 48px; } .project-list { gap: 56px; } }
+    @media (max-width: 480px) { .experience-toggle { min-height: 44px; align-items: center; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
+  <script src="site-header.js" data-home></script>
+  </div>
   <main>
     <header class="profile">
-      <div class="profile-media">
-        <img class="portrait" src="assets/portrait-ink.png" alt="Портрет Даниила Войнова">
+      <h1 aria-label="Даниил Войнов">
+        <svg viewBox="-4 0 474 162" aria-hidden="true">
+          <use href="#voynov-wordmark"/>
+        </svg>
+      </h1>
+      <p class="role">Продуктовый дизайнер. Проектирую мобильные приложения и веб-сервисы.</p>
+      <div class="snapshots">
+        <button type="button" aria-label="Увеличить фото Даниила в зеркале" aria-haspopup="dialog">
+          <img src="assets/profile-mirror.jpg" alt="Даниил в зеркале" style="object-position: 50% 8%">
+        </button>
+        <button type="button" aria-label="Увеличить фото 2" aria-haspopup="dialog"></button>
+        <button type="button" aria-label="Увеличить фото 3" aria-haspopup="dialog"></button>
+        <button type="button" aria-label="Увеличить фото Даниила на улице" aria-haspopup="dialog">
+          <img src="assets/daniil-outdoors.jpg" alt="Даниил на фоне деревьев" style="object-position: center 65%">
+        </button>
       </div>
-      <h1>Даниил Войнов</h1>
-      <p class="role">Продуктовый дизайнер<br>iOS, Android и веб</p>
+      <div class="profile-links">
+        <a href="https://t.me/veytwave" target="_blank" rel="noopener noreferrer">telegram ↗</a>
+        <a href="mailto:hello@daniilvoynov.ru">email ↗</a>
+        <a href="#panel-experience">резюме ↓</a>
+      </div>
     </header>
-    <nav aria-label="Контакты">
-      <span class="nav-highlight" aria-hidden="true"></span>
-      <a href="https://t.me/veytwave" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a href="mailto:hello@daniilvoynov.ru">Почта</a>
-      <a href="#panel-experience">Резюме</a>
-    </nav>
-    <p class="bio">Я продуктовый дизайнер. Создаю мобильные приложения и веб-сервисы: разбираюсь в задаче, ищу понятные решения и превращаю идеи в работающие интерфейсы. Люблю не останавливаться на макетах, поэтому собираю прототипы и использую код, чтобы проверять идеи в действии.</p>
-    <section class="explore" aria-label="Портфолио">
-      <div class="tabs" role="tablist" aria-label="Разделы портфолио">
-        <button class="tab" type="button" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="true">Работы</button>
-        <button class="tab" type="button" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" tabindex="-1">Опыт работы</button>
-        <button class="tab" type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">Обо мне</button>
-      </div>
-      <div class="tab-panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work" tabindex="0">
-        <div class="project-list">
-          <a class="project-link project-localy" href="case-localy.html">
-            <span class="project-visual">
-              <img class="project-image" src="assets/localy-case-phones.png" alt="Лента событий Localy">
-            </span>
-            <h2 class="project-title">Localy</h2>
-            <p class="project-description">Поиск встреч и компании по интересам</p>
-          </a>
-          <a class="project-link project-cinemax" href="case-cinemax.html">
-            <div class="project-visual">
-              <video class="project-video" poster="assets/cinemax/welcome.webp" src="assets/cinemax-scenarios.mp4" aria-label="Демонстрация интерфейса CINEMAX" autoplay muted loop playsinline preload="metadata"></video>
-            </div>
-            <h2 class="project-title">CINEMAX</h2>
-            <p class="project-description">Выбор сеанса, покупка билетов и заказ еды в кинозале</p>
-          </a>
-        </div>
-      </div>
-      <div class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="0" hidden>
+    <div class="explore">
+      <section class="portfolio-section" id="panel-experience" aria-labelledby="experience-title">
+        <h2 class="section-title" id="experience-title">Опыт</h2>
         <article class="experience">
-          <h2 class="experience-heading"><button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-details-1"><span><span class="experience-company">X-instals</span> <span class="experience-title">· Продуктовый дизайнер</span></span><span class="experience-icon" aria-hidden="true"></span></button></h2>
+          <h3 class="experience-heading"><button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-details-1"><span><span class="experience-company">X-instals</span> <span class="experience-title">· Продуктовый дизайнер</span></span><span class="experience-icon" aria-hidden="true"></span></button></h3>
           <span class="experience-date">Август 2025 — март 2026</span>
           <p class="experience-summary">Работал над пользовательскими сценариями, прототипами и дизайн-системой вместе с продуктовой командой.</p>
           <div class="experience-details" id="experience-details-1" inert><div class="experience-details-inner"><ul class="experience-list"><li>Анализировал рынок и конкурентов, формировал CJM и пользовательские сценарии для обоснования дизайн-решений.</li><li>Создавал информационную архитектуру, UX-прототипы и интерактивные макеты, проводил usability-тестирования для проверки гипотез до разработки.</li><li>Разрабатывал адаптивный UI-кит и дизайн-систему, обеспечивая визуальную согласованность, доступность и эффективную работу разработчиков.</li><li>Работал с продакт-менеджерами над метриками, а с разработчиками — над спецификациями и реализацией дизайна.</li><li>Участвовал в анализе метрик после запуска: конверсии, удержания и NPS, чтобы планировать дальнейшие улучшения продукта.</li></ul></div></div>
         </article>
         <article class="experience">
-          <h2 class="experience-heading"><button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-details-2"><span><span class="experience-company">Сбербанк</span> <span class="experience-title">· UX/UI-дизайнер стажёр</span></span><span class="experience-icon" aria-hidden="true"></span></button></h2>
+          <h3 class="experience-heading"><button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-details-2"><span><span class="experience-company">Сбербанк</span> <span class="experience-title">· UX/UI-дизайнер стажёр</span></span><span class="experience-icon" aria-hidden="true"></span></button></h3>
           <span class="experience-date">Июнь — сентябрь 2025</span>
           <p class="experience-summary">Помогал проектировать интерфейсы и готовить прототипы под руководством опытных дизайнеров.</p>
           <div class="experience-details" id="experience-details-2" inert><div class="experience-details-inner"><ul class="experience-list"><li>Помогал проектировать интерфейсы под руководством опытных дизайнеров.</li><li>Готовил вайрфреймы, прототипы и UI-макеты.</li><li>Анализировал пользовательские сценарии и конкурентов.</li><li>Работал с компонентами дизайн-системы и дорабатывал их.</li><li>Готовил материалы для разработчиков и тестировал прототипы на пользователях.</li></ul></div></div>
         </article>
         <article class="experience">
-          <h2 class="experience-heading"><button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-details-0"><span><span class="experience-company">Фриланс</span> <span class="experience-title">· Продуктовый дизайнер</span></span><span class="experience-icon" aria-hidden="true"></span></button></h2>
+          <h3 class="experience-heading"><button class="experience-toggle" type="button" aria-expanded="false" aria-controls="experience-details-0"><span><span class="experience-company">Фриланс</span> <span class="experience-title">· Продуктовый дизайнер</span></span><span class="experience-icon" aria-hidden="true"></span></button></h3>
           <span class="experience-date">Июнь 2025 — сейчас</span>
           <p class="experience-summary">Проектирую интерфейсы мобильных приложений и веб-сервисов.</p>
           <div class="experience-details" id="experience-details-0" inert><div class="experience-details-inner"><ul class="experience-list"><li>Проектирование интерфейсов мобильных приложений и веб-сервисов: от идеи и пользовательских сценариев до прототипов и готовых макетов.</li></ul></div></div>
         </article>
-      </div>
-      <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
-        <p class="about-copy about-intro">Когда я не за работой</p>
-        <p class="about-copy" style="margin-top: 16px;">Хожу в зал, люблю концерты и футбольные матчи. А ещё могу надолго залипнуть в компьютерную игру.</p>
-        <div class="interests-grid" aria-label="Мои интересы">
-          <div class="interest"><span class="interest-number">01</span><span class="interest-name">Тренировки</span></div>
-          <div class="interest"><span class="interest-number">02</span><span class="interest-name">Концерты</span></div>
-          <div class="interest"><span class="interest-number">03</span><span class="interest-name">Футбол</span></div>
-          <div class="interest"><span class="interest-number">04</span><span class="interest-name">Игры</span></div>
+      </section>
+      <section class="portfolio-section" id="panel-work" aria-labelledby="work-title">
+        <h2 class="section-title" id="work-title">Кейсы</h2>
+        <div class="project-list">
+          <a class="project-link project-localy" href="case-localy.html">
+            <div class="project-meta">
+              <span class="project-icon"><img src="assets/localy-icon.png" alt=""></span>
+              <div><b>Localy</b>Продуктовый дизайнер</div>
+            </div>
+            <span class="project-visual">
+              <img class="project-image" src="assets/localy-case-phones.png" alt="Лента событий Localy">
+            </span>
+            <h3 class="project-title">Компания для встреч по интересам</h3>
+            <p class="project-description">Спроектировал путь от поиска встречи до общего чата. Для организаторов сделал создание события и разбор заявок.</p>
+          </a>
+          <a class="project-link project-cinemax" href="case-cinemax.html">
+            <div class="project-meta">
+              <span class="project-icon"><img src="assets/cinemax-icon.png" alt=""></span>
+              <div><b>CINEMAX</b>Продуктовый дизайнер</div>
+            </div>
+            <div class="project-visual">
+              <video class="project-video" poster="assets/cinemax/welcome.webp" src="assets/cinemax-scenarios.mp4" aria-label="Демонстрация интерфейса CINEMAX" autoplay muted loop playsinline preload="metadata"></video>
+            </div>
+            <h3 class="project-title">Билеты и кинобар в одном приложении</h3>
+            <p class="project-description">Связал выбор сеанса и места с заказом еды. В прототипе можно купить билет с комбо или заказать попкорн прямо к креслу.</p>
+          </a>
+          <article class="project-link project-volt">
+            <div class="project-meta">
+              <span class="project-icon" aria-hidden="true"></span>
+              <div><b>Volt</b>Продуктовый дизайнер</div>
+            </div>
+            <div class="project-visual" role="img" aria-label="Витрина магазина Volt с беспроводными наушниками">
+              <div class="store" aria-hidden="true">
+                <div class="store-nav"><b>volt.</b><span>Каталог</span><span>Доставка</span><span>Корзина (0)</span></div>
+                <div class="store-banner">
+                  <div class="store-copy">
+                    <small>Аудио / Наушники</small>
+                    <strong>Sound<br>Studio 01</strong>
+                    <span>Беспроводные наушники</span>
+                    <b>12 990 ₽</b>
+                  </div>
+                  <div class="store-photo"></div>
+                </div>
+              </div>
+            </div>
+            <h3 class="project-title">Интернет-магазин электроники</h3>
+            <p class="project-description">Концепт витрины для подбора и сравнения техники. На первом экране — беспроводные наушники Sound Studio 01.</p>
+          </article>
         </div>
+      </section>
+      <section class="portfolio-section" id="panel-about" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title">Обо мне</h2>
+        <p class="about-copy">Хожу в зал, люблю концерты и футбольные матчи. А ещё могу надолго залипнуть в компьютерную игру.</p>
         <section class="about-story">
-          <div class="about-meta"><span>01 / Кино</span><span>Личная коллекция</span></div>
-          <h2>Кино с характером</h2>
-          <p class="about-copy">Меня цепляют истории с сильной атмосферой: выразительные кадры, яркие персонажи и немного безумия. Кино, которое оставляет после себя настроение и к которому хочется возвращаться.</p>
-          <div class="film-strip" aria-label="Моя подборка фильмов и сериалов">
-            <figure class="film-frame"><img class="film-image" src="assets/film-wild-at-heart.jpg" alt="Постер фильма «Дикие сердцем»" loading="lazy"><figcaption>Дикие сердцем</figcaption></figure>
-            <figure class="film-frame"><img class="film-image" src="assets/film-american-beauty.jpg" alt="Постер фильма «Красота по-американски»" loading="lazy"><figcaption>Красота по-американски</figcaption></figure>
-            <figure class="film-frame"><img class="film-image" src="assets/film-fight-club.jpg" alt="Постер фильма «Бойцовский клуб»" loading="lazy"><figcaption>Бойцовский клуб</figcaption></figure>
-            <figure class="film-frame"><img class="film-image" src="assets/film-money-heist.jpg" alt="Постер сериала «Бумажный дом»" loading="lazy"><figcaption>Бумажный дом</figcaption></figure>
+          <h2>На чём строилась моя личность</h2>
+          <div class="orbit">
+            <canvas aria-hidden="true"></canvas>
+            <img class="orbit-portrait" src="assets/daniil-selfie.png" alt="Портрет Даниила Войнова по селфи на улице" loading="lazy">
+            <img class="satellite" src="assets/film-wild-at-heart.jpg" alt="Дикие сердцем · 1990" loading="lazy">
+            <img class="satellite" src="assets/music-cover-01.jpg" alt="Goodbye &amp; Good Riddance · Juice WRLD" loading="lazy">
+            <img class="satellite" src="assets/film-american-beauty.jpg" alt="Красота по-американски · 1999" loading="lazy">
+            <img class="satellite" src="assets/music-cover-02.jpg" alt="PAYCHECK · Пошлая Молли" loading="lazy">
+            <img class="satellite" src="assets/film-fight-club.jpg" alt="Бойцовский клуб · 1999" loading="lazy">
+            <img class="satellite" src="assets/music-cover-03.jpg" alt="Опиаты круг · Платина" loading="lazy">
+            <img class="satellite" src="assets/film-money-heist.jpg" alt="Бумажный дом · 2017" loading="lazy">
+            <img class="satellite" src="assets/music-cover-04.jpg" alt="Culture II · Migos" loading="lazy">
           </div>
-          <p class="film-mobile-title" aria-live="polite"></p>
+          <dialog class="cover-view" aria-labelledby="cover-title">
+            <button type="button" aria-label="Закрыть">&times;</button>
+            <img alt="">
+            <p id="cover-title"><strong></strong><span></span></p>
+          </dialog>
+          <script defer src="assets/three.min.js"></script>
+          <script defer src="orbit.js"></script>
         </section>
-        <section class="about-story">
-          <div class="about-meta"><span>02 / Музыка</span><span>Звук и настроение</span></div>
-          <h2>То, что звучит рядом</h2>
-          <p class="about-copy">Музыка помогает поймать настроение и переключиться. Иногда один трек становится саундтреком целого периода, места или воспоминания.</p>
-          <div class="music-grid" aria-label="Подборка музыкальных обложек">
-            <figure class="music-item"><button class="music-art" type="button" aria-pressed="false" aria-label="Показать пластинку Goodbye &amp; Good Riddance"><img class="music-cover" src="assets/music-cover-01.jpg" alt="" loading="lazy"></button><figcaption>Goodbye &amp; Good Riddance<span>Juice WRLD</span></figcaption></figure>
-            <figure class="music-item"><button class="music-art" type="button" aria-pressed="false" aria-label="Показать пластинку PAYCHECK"><img class="music-cover" src="assets/music-cover-02.jpg" alt="" loading="lazy"></button><figcaption>PAYCHECK<span>Пошлая Молли</span></figcaption></figure>
-            <figure class="music-item"><button class="music-art" type="button" aria-pressed="false" aria-label="Показать пластинку Опиаты круг"><img class="music-cover" src="assets/music-cover-03.jpg" alt="" loading="lazy"></button><figcaption>Опиаты круг<span>Платина</span></figcaption></figure>
-            <figure class="music-item"><button class="music-art" type="button" aria-pressed="false" aria-label="Показать пластинку Culture II"><img class="music-cover" src="assets/music-cover-04.jpg" alt="" loading="lazy"></button><figcaption>Culture II<span>Migos</span></figcaption></figure>
-          </div>
-        </section>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
+  <div class="photo-dim" hidden></div>
+  <dialog class="photo-view" aria-label="Просмотр фотографии">
+    <button class="photo-close" type="button" aria-label="Закрыть фото" autofocus></button>
+  </dialog>
   <script src="click-sound.js"></script>
   <script>
     (() => {
-      const filmMobileTitle = document.querySelector('.film-mobile-title');
-      if (window.matchMedia('(hover: none)').matches) {
-        document.querySelectorAll('.film-frame').forEach((frame) => {
-          const title = frame.querySelector('figcaption').textContent;
-          frame.setAttribute('role', 'button');
-          frame.setAttribute('tabindex', '0');
-          frame.setAttribute('aria-label', title);
-          frame.setAttribute('aria-pressed', 'false');
-          frame.addEventListener('click', () => {
-            document.querySelectorAll('.film-frame').forEach(item => item.setAttribute('aria-pressed', String(item === frame)));
-            filmMobileTitle.textContent = title;
-          });
-          frame.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); frame.click(); }
-          });
-        });
+      const viewer = document.querySelector('.photo-view');
+      const dim = document.querySelector('.photo-dim');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let source, closing = false;
+      function animatePhoto(reverse) {
+        const from = source.getBoundingClientRect();
+        const to = viewer.getBoundingClientRect();
+        const dx = from.x + from.width / 2 - to.x - to.width / 2;
+        const dy = from.y + from.height / 2 - to.y - to.height / 2;
+        const tilt = getComputedStyle(source).rotate;
+        const small = `translate(${dx}px,${dy}px) rotate(${tilt}) scale(${source.offsetWidth / to.width},${source.offsetHeight / to.height})`;
+        const timing = {
+          duration: motion.matches ? 0 : reverse ? 320 : 480,
+          easing: reverse ? 'cubic-bezier(.5,0,.8,.4)' : 'cubic-bezier(.2,.8,.2,1)',
+          direction: reverse ? 'reverse' : 'normal'
+        };
+        dim.animate([{opacity: 0}, {opacity: 1}], timing);
+        return viewer.animate([{transform: small}, {transform: 'none'}], timing).finished;
       }
-      document.querySelectorAll('.music-art').forEach((button) => {
+      document.querySelectorAll('.snapshots button').forEach(button => {
         button.addEventListener('click', () => {
-          button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+          source = button;
+          viewer.style.backgroundColor = getComputedStyle(button).backgroundColor;
+          const image = button.querySelector('img');
+          if (image) viewer.prepend(image.cloneNode(true));
+          dim.hidden = false;
+          viewer.showModal();
+          source.style.opacity = '0';
+          animatePhoto(false);
         });
       });
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        const label = document.createElement('div');
-        label.className = 'film-cursor';
-        label.setAttribute('aria-hidden', 'true');
-        document.body.append(label);
-        let x = 0, y = 0, targetX = 0, targetY = 0, animation = 0;
-        function animateLabel() {
-          const factor = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : .18;
-          x += (targetX - x) * factor;
-          y += (targetY - y) * factor;
-          label.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-          if (Math.abs(targetX - x) + Math.abs(targetY - y) > .2) animation = requestAnimationFrame(animateLabel);
-          else animation = 0;
-        }
-        function positionLabel(event, immediate = false) {
-          targetX = Math.max(12, Math.min(event.clientX + 18, window.innerWidth - label.offsetWidth - 12));
-          targetY = Math.max(12, Math.min(event.clientY + 18, window.innerHeight - label.offsetHeight - 12));
-          if (immediate) { x = targetX; y = targetY; }
-          if (!animation) animation = requestAnimationFrame(animateLabel);
-        }
-        document.querySelectorAll('.film-frame').forEach((frame) => {
-          frame.addEventListener('pointerenter', (event) => {
-            label.textContent = frame.querySelector('figcaption').textContent;
-            positionLabel(event, !label.hasAttribute('data-visible'));
-            label.setAttribute('data-visible', '');
-          });
-          frame.addEventListener('pointermove', (event) => positionLabel(event));
-          frame.addEventListener('pointerleave', () => label.removeAttribute('data-visible'));
-        });
+      async function closePhoto(event) {
+        event.preventDefault();
+        if (closing) return;
+        closing = true;
+        await animatePhoto(true);
+        source.style.opacity = '';
+        dim.hidden = true;
+        viewer.close();
+        viewer.querySelector('img')?.remove();
+        closing = false;
       }
+      viewer.addEventListener('cancel', closePhoto);
+      viewer.addEventListener('click', closePhoto);
+
+
       document.querySelectorAll('.experience').forEach((item) => {
         const toggle = item.querySelector('.experience-toggle');
         const wrapper = item.querySelector('.experience-details');
@@ -294,87 +387,46 @@
           wrapper.toggleAttribute('data-open', open);
         });
       });
-      const tabs = [...document.querySelectorAll('[role="tab"]')];
-      let switching = 0;
-      function selectTab(selected, immediate = false) {
-        const revision = ++switching;
-        const current = document.querySelector('.tab-panel:not([hidden])');
-        const nextPanel = document.getElementById(selected.getAttribute('aria-controls'));
-        tabs.forEach((tab) => {
-          const active = tab === selected;
-          tab.setAttribute('aria-selected', String(active));
-          tab.tabIndex = active ? 0 : -1;
+      if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const projects = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const card = entry.target;
+            projects.unobserve(card);
+            card.classList.remove('awaiting-scroll');
+            if (entry.boundingClientRect.top >= 0 && !card.matches(':focus')) {
+              card.classList.add('arriving');
+              card.addEventListener('animationend', () => card.classList.remove('arriving'), { once: true });
+            }
+          }
+        }, { rootMargin: '0px 0px -48px' });
+        document.querySelectorAll('.project-link').forEach(card => {
+          card.classList.add('awaiting-scroll');
+          projects.observe(card);
         });
-        if (current === nextPanel) return;
-        const showNext = () => {
-          if (revision !== switching) return;
-          document.querySelectorAll('.tab-panel').forEach((panel) => { panel.hidden = panel !== nextPanel; });
-        };
-        if (!immediate && current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'ease-out' }).finished.then(showNext, showNext);
-        } else showNext();
       }
-      function openExperience() {
-        selectTab(document.getElementById('tab-experience'), true);
-        document.querySelector('.explore').scrollIntoView();
-      }
-      document.querySelector('nav a[href="#panel-experience"]').addEventListener('click', event => {
-        event.preventDefault();
-        openExperience();
-      });
-      if (location.hash === '#panel-experience') openExperience();
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => selectTab(tab));
-        tab.addEventListener('keydown', (event) => {
-          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-          event.preventDefault();
-          const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-          window.playClickSound();
-          selectTab(tabs[next]);
-          tabs[next].focus();
+      const sectionLinks = [...document.querySelectorAll('.topbar .tab')];
+      const sections = sectionLinks.map(link => document.querySelector(link.hash));
+      let currentLink = sectionLinks[0];
+      function syncSection() {
+        const marker = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 2;
+        let active = sectionLinks[0];
+        sections.forEach((section, index) => {
+          if (section.getBoundingClientRect().top <= marker) active = sectionLinks[index];
         });
-      });
-      const nav = document.querySelector('nav');
-      const highlight = nav.querySelector('.nav-highlight');
-      const links = [...nav.querySelectorAll('a')];
-      let activeLink;
-      function showHighlight(link) {
-        if (activeLink) activeLink.removeAttribute('data-active');
-        activeLink = link;
-        activeLink.setAttribute('data-active', '');
-        highlight.style.width = `${link.offsetWidth}px`;
-        highlight.style.transform = `translateX(${link.offsetLeft}px)`;
-        nav.setAttribute('data-highlight', '');
+        if (active === currentLink) return;
+        currentLink.removeAttribute('aria-current');
+        active.setAttribute('aria-current', 'location');
+        currentLink = active;
       }
-      nav.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'touch') return;
-        const closest = links.reduce((best, link) => {
-          const box = link.getBoundingClientRect();
-          const distance = Math.abs(event.clientX - (box.left + box.width / 2));
-          return distance < best.distance ? { link, distance } : best;
-        }, { link: links[0], distance: Infinity });
-        if (closest.link !== activeLink || !nav.hasAttribute('data-highlight')) showHighlight(closest.link);
-      });
-      nav.addEventListener('pointerleave', () => {
-        const focused = nav.querySelector('a:focus-visible');
-        if (focused) showHighlight(focused);
-        else {
-          nav.removeAttribute('data-highlight');
-          if (activeLink) activeLink.removeAttribute('data-active');
-        }
-      });
-      nav.addEventListener('focusin', (event) => {
-        if (event.target.matches('a')) showHighlight(event.target);
-      });
-      nav.addEventListener('focusout', (event) => {
-        if (!nav.contains(event.relatedTarget) && !nav.matches(':hover')) {
-          nav.removeAttribute('data-highlight');
-          if (activeLink) activeLink.removeAttribute('data-active');
-        }
-      });
-      window.addEventListener('resize', () => {
-        if (activeLink && nav.hasAttribute('data-highlight')) showHighlight(activeLink);
-      });
+      window.addEventListener('scroll', syncSection, { passive: true });
+      window.addEventListener('resize', syncSection);
+      window.addEventListener('pageshow', syncSection);
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(syncSection);
+        sections.forEach(section => observer.observe(section));
+      }
+      syncSection();
     })();
   </script>
 </body>

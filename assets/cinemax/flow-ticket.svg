@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540" role="img">
+  <title>От выбора мест до QR-кода</title>
+  <style>text { font: 500 15px Arial, sans-serif; text-anchor: middle; fill: white } .label { font-size: 14px; fill: #202024; stroke: #f2f2f7; stroke-width: 9px; paint-order: stroke }</style>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#26262a" stroke-linejoin="round"/></marker></defs>
+  <rect width="100%" height="100%" fill="#f2f2f7"/>
+  <g fill="none" stroke="#26262a" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M194 90H246"/>
+    <path d="M443 90H495"/>
+    <path d="M345 150V253Q345 265 333 265H195"/>
+    <path d="M110 231V125"/>
+    <path d="M664 90H730"/>
+    <path d="M815 124V204"/>
+    <path d="M913 265H965"/>
+    <path d="M815 325V405"/>
+    <path d="M1050 299V428Q1050 440 1038 440H900"/>
+    <path d="M731 440H665"/>
+    <path d="M496 440H430"/>
+    <path d="M261 440H195"/>
+  </g>
+  <text class="label" x="469" y="95">да</text>
+  <text class="label" x="345" y="206">нет</text>
+  <text class="label" x="939" y="270">да</text>
+  <text class="label" x="815" y="369">нет</text>
+  <g transform="translate(110 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Схема зала</text>
+  </g>
+  <g transform="translate(345 90)">
+    <path d="M0 -60L98 0L0 60L-98 0Z" fill="#fa6426"/>
+    <text y="-4.5">Есть места</text>
+    <text y="14.5">рядом?</text>
+  </g>
+  <g transform="translate(110 265)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="none" stroke="#48484e"/>
+    <text y="5" style="fill:#19191b">Другой сеанс</text>
+  </g>
+  <g transform="translate(580 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Выбор мест</text>
+    <text y="14.5">и тарифа</text>
+  </g>
+  <g transform="translate(815 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Проверка мест</text>
+    <text y="14.5">и суммы</text>
+  </g>
+  <g transform="translate(815 265)">
+    <path d="M0 -60L98 0L0 60L-98 0Z" fill="#fa6426"/>
+    <text y="-4.5">Добавить</text>
+    <text y="14.5">еду?</text>
+  </g>
+  <g transform="translate(1050 265)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Меню кинобара</text>
+  </g>
+  <g transform="translate(815 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="none" stroke="#48484e"/>
+    <text y="-4.5" style="fill:#19191b">Состав заказа</text>
+    <text y="14.5" style="fill:#19191b">Баллы и промокод</text>
+  </g>
+  <g transform="translate(580 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Оплата</text>
+    <text y="14.5">СБП или карта</text>
+  </g>
+  <g transform="translate(345 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Мои заказы</text>
+    <text y="14.5">Билеты</text>
+  </g>
+  <g transform="translate(110 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Билет с QR-кодом</text>
+  </g>
+</svg>

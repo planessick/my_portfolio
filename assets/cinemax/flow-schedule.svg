@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540" role="img">
+  <title>Выбор сеанса через фильм или кинотеатр</title>
+  <style>text { font: 500 15px Arial, sans-serif; text-anchor: middle; fill: white } .label { font-size: 14px; fill: #202024; stroke: #f2f2f7; stroke-width: 9px; paint-order: stroke }</style>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#26262a" stroke-linejoin="round"/></marker></defs>
+  <rect width="100%" height="100%" fill="#f2f2f7"/>
+  <g fill="none" stroke="#26262a" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M194 90H246"/>
+    <path d="M443 90H495"/>
+    <path d="M664 90H730"/>
+    <path d="M899 90H931"/>
+    <path d="M345 150V230"/>
+    <path d="M429 265H495"/>
+    <path d="M580 299V345Q580 356 569 356H356Q345 356 345 367V405"/>
+    <path d="M345 299V405"/>
+    <path d="M429 440H495"/>
+    <path d="M664 440H730"/>
+    <path d="M899 440H965"/>
+    <path d="M1030 150V254Q1030 265 1019 265H900"/>
+    <path d="M815 231V125"/>
+    <path d="M1128 90H1130Q1142 90 1142 102V349Q1142 361 1130 361H827Q815 361 815 373V405"/>
+  </g>
+  <text class="label" x="469" y="95">да</text>
+  <text class="label" x="345" y="195">нет</text>
+  <text class="label" x="1030" y="205">нет</text>
+  <text class="label" x="1000" y="366">да</text>
+  <g transform="translate(110 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Главная</text>
+  </g>
+  <g transform="translate(345 90)">
+    <path d="M0 -60L98 0L0 60L-98 0Z" fill="#fa6426"/>
+    <text y="-4.5">Выбран</text>
+    <text y="14.5">кинотеатр?</text>
+  </g>
+  <g transform="translate(580 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Кинотеатры</text>
+    <text y="14.5">Список или карта</text>
+  </g>
+  <g transform="translate(815 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Афиша площадки</text>
+    <text y="14.5">Выбор даты</text>
+  </g>
+  <g transform="translate(1030 90)">
+    <path d="M0 -60L98 0L0 60L-98 0Z" fill="#fa6426"/>
+    <text y="-4.5">Есть</text>
+    <text y="14.5">показ?</text>
+  </g>
+  <g transform="translate(345 265)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Афиша</text>
+    <text y="14.5">Поиск по названию</text>
+  </g>
+  <g transform="translate(580 265)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="none" stroke="#48484e"/>
+    <text y="-4.5" style="fill:#19191b">Фильтры</text>
+    <text y="14.5" style="fill:#19191b">и сортировка</text>
+  </g>
+  <g transform="translate(815 265)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="none" stroke="#48484e"/>
+    <text y="-4.5" style="fill:#19191b">Другой день</text>
+    <text y="14.5" style="fill:#19191b">или кинотеатр</text>
+  </g>
+  <g transform="translate(345 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Фильм</text>
+    <text y="14.5">Трейлер и сюжет</text>
+  </g>
+  <g transform="translate(580 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Расписание</text>
+    <text y="14.5">Дата и кинотеатр</text>
+  </g>
+  <g transform="translate(815 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Сеансы</text>
+    <text y="14.5">Время и цена</text>
+  </g>
+  <g transform="translate(1050 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Схема зала</text>
+  </g>
+</svg>

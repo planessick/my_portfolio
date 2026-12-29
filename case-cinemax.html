@@ -8,14 +8,33 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch {}</script>
   <link rel="stylesheet" href="case-layout.css">
+  <link rel="stylesheet" href="site-header.css">
+  <link rel="stylesheet" href="project-card.css">
+  <style>
+    #user-flow { scroll-margin-top: 112px; }
+    .flow { margin-top: 32px; }
+    .flow-options { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .flow-options button { width: auto; font: 16px var(--sans); color: var(--ink); padding: 12px 18px; border-radius: 24px; }
+    .flow-options button[aria-pressed=true], .flow-options button:hover { background: var(--line); }
+    .flow figure { margin: 0; }
+    .flow-scroll { overflow-x: auto; border-radius: 24px; background: #f2f2f7; }
+    .flow-scroll a { display: block; min-width: 930px; cursor: zoom-in; }
+    .flow-scroll img { display: block; width: 100%; height: auto; }
+    .flow figcaption { max-width: 660px; margin: 22px auto 0; color: var(--muted); }
+    @media (max-width: 720px) {
+      .flow { margin-inline: -12px; }
+      .flow-options { display: grid; grid-template-columns: 1fr 1fr; }
+      .flow-options button { padding: 12px 2px; font-size: 15px; }
+      .flow figcaption { padding-inline: 12px; }
+      .flow-scroll { border-radius: 16px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow figure:not([hidden]) { animation: read-in .4s ease-out; }
+    }
+  </style>
 </head>
 <body id="top">
-  <nav aria-label="Навигация по портфолио">
-    <a href="index.html#panel-work"><img src="assets/case-back.svg" width="16" alt="">Работы</a>
-    <a class="name" href="index.html">Даниил Войнов</a>
-    <a class="contact" style="margin-left:auto;margin-right:18px" href="https://t.me/veytwave">Telegram</a>
-    <button type="button" aria-label="Тёмная тема" title="Тёмная тема"><img width="19" src="assets/case-moon.svg" alt=""></button>
-  </nav>
+  <script src="site-header.js"></script>
   <main>
     <header>
       <h1>CINEMAX<span>Приложение кинотеатра с доставкой еды прямо к креслу</span></h1>
@@ -79,88 +98,48 @@
         <dd>Фильтры, трейлер, настройка комбо и списание баллов доступны там, где влияют на решение. Ни один из этих шагов не обязателен для покупки билета.</dd>
       </dl>
     </section>
-    <section class="research">
+    <section class="research" id="user-flow">
       <h2>User flow: от афиши до кресла</h2>
       <p>В расписание можно попасть через фильм или кинотеатр. Дальше оба пути сходятся на выборе места. Для тех, кто уже в зале, есть короткий путь с главной прямо в кинобар.</p>
-      <div class="routes">
-        <details name="cinemax-flow">
-          <summary><span>01</span>Вход и выбор города</summary>
-          <ol>
-            <li>Вход<span>Ввести номер телефона и подтвердить его кодом из СМС. На стартовом экране также можно продолжить без входа.</span></li>
-            <li>Город<span>Выбрать город из списка. Позже его можно сменить в шапке главной.</span></li>
-            <li>Главная<span>Открыть афишу, перейти к кинотеатрам или заказать еду в зал.</span></li>
-          </ol>
-          <img src="assets/cinemax/welcome.webp" width="598" height="1266" alt="Вход по телефону" fetchpriority="low">
-        </details>
-        <details name="cinemax-flow" open>
-          <summary><span>02</span>Афиша, поиск и фильтры</summary>
-          <ol>
-            <li>Афиша<span>Сравнить фильмы в прокате и посмотреть будущие премьеры. Для полного списка открыть «Смотреть все».</span></li>
-            <li>Поиск по названию<span>Ввести часть названия. Если совпадений нет, исправить запрос или очистить поле.</span></li>
-            <li>Фильтры<span>Выбрать жанры, возраст и доступность по Пушкинской карте. Применить условия или сбросить их.</span></li>
-            <li>Сортировка<span>Упорядочить выдачу по рейтингу или популярности и открыть фильм.</span></li>
-          </ol>
-          <img src="assets/cinemax/filters.webp" width="598" height="1266" alt="Фильтры в афише" fetchpriority="low">
-        </details>
-        <details name="cinemax-flow">
-          <summary><span>03</span>Карточка фильма и расписание</summary>
-          <ol>
-            <li>О фильме<span>Проверить возраст, жанр и длительность. В подробностях посмотреть трейлер, прочитать сюжет и узнать, кто в ролях.</span></li>
-            <li>Дата<span>Выбрать день. В расписании под фильмом сравнить кинотеатры, время начала и цены.</span></li>
-            <li>Нет подходящего показа<span>Если нужной площадки нет в списке на эту дату, проверить соседний день или выбрать другой кинотеатр.</span></li>
-            <li>Сеанс<span>Нажать на время под названием кинотеатра и перейти к схеме зала.</span></li>
-          </ol>
-          <img src="assets/cinemax/schedule.webp" width="598" height="1266" alt="Расписание фильма по кинотеатрам" fetchpriority="low">
-        </details>
-        <details name="cinemax-flow">
-          <summary><span>04</span>Поиск по кинотеатру</summary>
-          <ol>
-            <li>Кинотеатры<span>Найти площадку по названию, проверить адрес в списке или открыть карту.</span></li>
-            <li>Афиша площадки<span>Открыть кинотеатр, выбрать дату и проверить, есть ли нужный фильм в расписании.</span></li>
-            <li>Фильма нет<span>Сменить день или вернуться к карточке фильма и сравнить показы в других кинотеатрах.</span></li>
-            <li>Фильм есть<span>Сравнить сеансы по времени и цене, выбрать показ.</span></li>
-          </ol>
-          <img src="assets/cinemax/venue.webp" width="598" height="1266" alt="Расписание выбранного кинотеатра" fetchpriority="low">
-        </details>
-        <details name="cinemax-flow">
-          <summary><span>05</span>Места и типы билетов</summary>
-          <ol>
-            <li>Зал<span>Сориентироваться по экрану и номерам рядов. Если нет мест рядом, сменить время или дату над схемой.</span></li>
-            <li>Кресло<span>Нажать на свободное место и выбрать взрослый или студенческий билет. Для второго зрителя повторить выбор.</span></li>
-            <li>Проверка<span>Сверить номера мест, тарифы и сумму. Лишнее место можно удалить отдельно.</span></li>
-            <li>Продолжение<span>Добавить еду к билетам или пропустить кинобар и перейти к оплате.</span></li>
-          </ol>
-          <img src="assets/cinemax/selected.webp" width="598" height="1266" alt="Выбор двух мест" fetchpriority="low">
-        </details>
-        <details name="cinemax-flow">
-          <summary><span>06</span>Кинобар и доставка</summary>
-          <ol>
-            <li>Вход в заказ<span>Из покупки билета перейти в меню. Если билет уже есть, открыть доставку на главной и выбрать кинотеатр.</span></li>
-            <li>Самовывоз или доставка<span>Для самовывоза кресло не нужно. Для доставки выбрать билет либо ввести зал, ряд и место вручную.</span></li>
-            <li>Время<span>Выбрать доставку по готовности или через 15, 30, 45 либо 60 минут.</span></li>
-            <li>Меню и корзина<span>Переключаться между комбо, попкорном, напитками и снеками. Выбрать размер, вкус или состав набора, изменить количество и проверить сумму.</span></li>
-          </ol>
-          <img src="assets/cinemax/delivery.webp" width="598" height="1266" alt="Выбор способа получения" fetchpriority="low">
-        </details>
-        <details name="cinemax-flow">
-          <summary><span>07</span>Оплата и получение заказа</summary>
-          <ol>
-            <li>Состав заказа<span>Сверить билеты, еду и способ получения. При наличии промокода ввести его или проверить доступные баллы.</span></li>
-            <li>Оплата<span>Выбрать СБП или банковскую карту, отметить обязательные согласия и проверить итоговую сумму.</span></li>
-            <li>Мои заказы<span>После подтверждения открыть «Билеты» для прохода по QR-коду. Проверить зал, ряд и место.</span></li>
-            <li>Еда и напитки<span>В соседней вкладке найти заказ, открыть его состав и проверить статус.</span></li>
-          </ol>
-          <img src="assets/cinemax/ticket.webp" width="598" height="1266" alt="Билет с кодом для входа" fetchpriority="low">
-        </details>
-        <details name="cinemax-flow">
-          <summary><span>08</span>Профиль и бонусы</summary>
-          <ol>
-            <li>Карта лояльности<span>Посмотреть баланс баллов и штрихкод карты.</span></li>
-            <li>Личные настройки<span>В профиле собраны личные данные, доставка еды, уведомления и способы оплаты.</span></li>
-            <li>История и помощь<span>Отсюда доступны история операций, поддержка и информация о приложении.</span></li>
-          </ol>
-          <img src="assets/cinemax/profile.webp" width="598" height="1266" alt="Профиль и карта лояльности" fetchpriority="low">
-        </details>
+      <div class="flow">
+        <div class="flow-options" role="group" aria-label="Сценарии CINEMAX">
+          <button type="button" aria-pressed="true" aria-controls="flow-0">Выбор сеанса</button>
+          <button type="button" aria-pressed="false" aria-controls="flow-1">Покупка билета</button>
+          <button type="button" aria-pressed="false" aria-controls="flow-2">Кинобар</button>
+          <button type="button" aria-pressed="false" aria-controls="flow-3">Профиль</button>
+        </div>
+        <figure id="flow-0">
+          <div class="flow-scroll" tabindex="0">
+            <a href="assets/cinemax/flow-schedule.svg" target="_blank" rel="noopener" title="Открыть схему отдельно">
+              <img src="assets/cinemax/flow-schedule.svg" width="1160" height="540" alt="Выбор сеанса: Выбор сеанса через фильм или кинотеатр">
+            </a>
+          </div>
+          <figcaption>В афише можно искать по названию, фильтровать по жанру, возрасту и Пушкинской карте, сортировать по рейтингу или популярности. В карточке фильма доступны трейлер, сюжет и актёры. Если важнее адрес, можно сразу проверить расписание конкретного кинотеатра.</figcaption>
+        </figure>
+        <figure id="flow-1" hidden>
+          <div class="flow-scroll" tabindex="0">
+            <a href="assets/cinemax/flow-ticket.svg" target="_blank" rel="noopener" title="Открыть схему отдельно">
+              <img src="assets/cinemax/flow-ticket.svg" width="1160" height="540" alt="Покупка билета: От выбора мест до QR-кода">
+            </a>
+          </div>
+          <figcaption>На схеме зала зритель выбирает кресла и тариф для каждого билета: взрослый или студенческий. Перед оплатой можно убрать лишнее место, добавить еду или сразу перейти к оплате.</figcaption>
+        </figure>
+        <figure id="flow-2" hidden>
+          <div class="flow-scroll" tabindex="0">
+            <a href="assets/cinemax/flow-bar.svg" target="_blank" rel="noopener" title="Открыть схему отдельно">
+              <img src="assets/cinemax/flow-bar.svg" width="1160" height="540" alt="Кинобар: Заказ в кинобаре с доставкой или самовывозом">
+            </a>
+          </div>
+          <figcaption>При заказе с главной место можно взять из билета или ввести вручную. Доставку можно получить по готовности или через 15, 30, 45 либо 60 минут. Для самовывоза место не нужно.</figcaption>
+        </figure>
+        <figure id="flow-3" hidden>
+          <div class="flow-scroll" tabindex="0">
+            <a href="assets/cinemax/flow-profile.svg" target="_blank" rel="noopener" title="Открыть схему отдельно">
+              <img src="assets/cinemax/flow-profile.svg" width="1160" height="540" alt="Профиль: Вход, выбор города и профиль">
+            </a>
+          </div>
+          <figcaption>В афишу можно попасть без регистрации. После входа по номеру телефона в профиле доступны бонусная карта, история операций, настройки уведомлений, доставки и оплаты.</figcaption>
+        </figure>
       </div>
     </section>
     <div class="screens ">
@@ -250,10 +229,40 @@
       <p>В записи показываю оба сценария: сначала покупаю билет с комбо, затем оформляю отдельный заказ в зал.</p>
     </section>
     <div class="demo"><video width="598" height="1266" controls playsinline muted preload="none" poster="assets/cinemax/welcome.webp" src="assets/cinemax-scenarios.mp4" aria-label="Запись прототипа CINEMAX"></video></div>
+    <section class="outcome" id="results">
+      <h2>Результат</h2>
+      <p>Я собрал интерактивный прототип кинотеатра. В нём зритель может купить билет с попкорном, показать QR-код на входе и заказать ещё один напиток уже из зала.</p>
+      <dl class="results">
+        <div><dt>Два пути к сеансу</dt><dd>Можно начать с фильма или с ближайшего кинотеатра.</dd></div>
+        <div><dt>Одна оплата</dt><dd>Билеты и еду можно оплатить вместе.</dd></div>
+        <div><dt>Два способа получения</dt><dd>Зритель забирает заказ у стойки или получает его в зале.</dd></div>
+        <div><dt>Без своего билета</dt><dd>Если билет купил друг, зал, ряд и место можно указать вручную.</dd></div>
+      </dl>
+    </section>
   </main>
-  <footer><a href="#top">Наверх</a><a href="case-localy.html">Следующий кейс: Localy →</a></footer>
+  <footer>
+    <div class="more-links"><span>Ещё кейсы</span><a href="index.html#panel-work">Все работы</a></div>
+    <a class="project-link project-localy" href="case-localy.html">
+      <span class="project-visual">
+        <img class="project-image" src="assets/localy-case-phones.png" alt="Лента событий Localy">
+      </span>
+      <h2 class="project-title">Localy</h2>
+      <p class="project-description">Поиск встреч и компании по интересам</p>
+    </a>
+    <a class="back-top" href="#top">Наверх ↑</a>
+  </footer>
   <script src="case-layout.js"></script>
   <script>
+    const scenarios = document.querySelectorAll('.flow-options button');
+    scenarios.forEach(button => button.addEventListener('click', () => {
+      scenarios.forEach(option => {
+        const selected = option === button;
+        option.setAttribute('aria-pressed', String(selected));
+        const figure = document.getElementById(option.getAttribute('aria-controls'));
+        figure.hidden = !selected;
+        if (selected) figure.querySelector('.flow-scroll').scrollLeft = 0;
+      });
+    }));
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const clips = document.querySelectorAll('.scenario');
     function syncClip(clip) {

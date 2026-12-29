@@ -1,0 +1,21 @@
+.project-link { display: block; min-width: 0; color: var(--text, var(--ink)); }
+.project-link:hover { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  a.project-link .project-visual,
+  a.project-link .project-visual > * {
+    cursor: url('assets/open-case.svg') 50 15, pointer;
+  }
+}
+.project-visual {
+  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; border-radius: 32px;
+  background: #f7f7f7; height: clamp(520px, 78vw, 720px);
+}
+.project-image { display: block; width: 90%; }
+.project-video { display: block; height: 88%; width: auto; aspect-ratio: 598 / 1266; border-radius: 16.4% / 7.75%; }
+@media (max-width: 640px) {
+  .project-visual { height: min(142vw, 620px); border-radius: 24px; }
+  .project-image { width: auto; height: 88%; clip-path: inset(0 33.6%); }
+}
+.project-title { text-wrap: initial; margin: 14px 0 4px; font: bold 17px/1.35 var(--serif); }
+.project-description { margin: 0; color: var(--muted); font: 15px/1.5 var(--sans); }
+:root:not([data-theme=dark]) .project-description { color: #606568; }

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540" role="img">
+  <title>Вход, выбор города и профиль</title>
+  <style>text { font: 500 15px Arial, sans-serif; text-anchor: middle; fill: white } .label { font-size: 14px; fill: #202024; stroke: #f2f2f7; stroke-width: 9px; paint-order: stroke }</style>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#26262a" stroke-linejoin="round"/></marker></defs>
+  <rect width="100%" height="100%" fill="#f2f2f7"/>
+  <g fill="none" stroke="#26262a" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M194 90H246"/>
+    <path d="M443 90H495"/>
+    <path d="M664 90H730"/>
+    <path d="M345 150V188Q345 200 357 200H803Q815 200 815 188V125"/>
+    <path d="M899 90H965"/>
+    <path d="M1050 124V230"/>
+    <path d="M966 265H900"/>
+    <path d="M1050 299V428Q1050 440 1038 440H900"/>
+    <path d="M1050 299V345Q1050 357 1038 357H592Q580 357 580 369V405"/>
+    <path d="M1050 299V345Q1050 357 1038 357H357Q345 357 345 369V405"/>
+  </g>
+  <text class="label" x="469" y="95">да</text>
+  <text class="label" x="500" y="205">нет</text>
+  <g transform="translate(110 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Старт</text>
+  </g>
+  <g transform="translate(345 90)">
+    <path d="M0 -60L98 0L0 60L-98 0Z" fill="#fa6426"/>
+    <text y="-4.5">Войти</text>
+    <text y="14.5">в аккаунт?</text>
+  </g>
+  <g transform="translate(580 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="none" stroke="#48484e"/>
+    <text y="-4.5" style="fill:#19191b">Телефон</text>
+    <text y="14.5" style="fill:#19191b">и код из СМС</text>
+  </g>
+  <g transform="translate(815 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Выбор города</text>
+  </g>
+  <g transform="translate(1050 90)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Главная</text>
+  </g>
+  <g transform="translate(1050 265)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Профиль</text>
+  </g>
+  <g transform="translate(815 265)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Карта лояльности</text>
+    <text y="14.5">Баланс и штрихкод</text>
+  </g>
+  <g transform="translate(815 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="-4.5">Настройки</text>
+    <text y="14.5">Оплата и доставка</text>
+  </g>
+  <g transform="translate(580 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">История операций</text>
+  </g>
+  <g transform="translate(345 440)">
+    <rect x="-84" y="-34" width="168" height="68" rx="10" fill="#19191b"/>
+    <text y="5">Поддержка</text>
+  </g>
+</svg>

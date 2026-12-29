@@ -8,15 +8,12 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="case-layout.css">
   <link rel="stylesheet" href="case-localy.css">
+  <link rel="stylesheet" href="site-header.css">
+  <link rel="stylesheet" href="project-card.css">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch {}</script>
 </head>
 <body id="top">
-  <nav aria-label="Навигация по портфолио">
-    <a href="index.html#panel-work"><img src="assets/case-back.svg" width="16" alt="">Работы</a>
-    <a class="name" href="index.html">Даниил Войнов</a>
-    <a class="contact" style="margin-left:auto;margin-right:18px" href="https://t.me/veytwave">Telegram</a>
-    <button type="button" aria-label="Тёмная тема" title="Тёмная тема"><img width="19" src="assets/case-moon.svg" alt=""></button>
-  </nav>
+  <script src="site-header.js"></script>
   <main>
     <header>
       <h1>Localy<span>Приложение для тех, кто знает, чем заняться, но ищет компанию</span></h1>
@@ -177,16 +174,28 @@
       <h2>От заявки до общего чата</h2>
       <p>Организатор выбирает, кто может присоединиться и нужно ли подтверждение. После этого участники договариваются о деталях в чате. Адрес и время не теряются в сообщениях: карточку встречи можно открыть прямо из переписки.</p>
     </section>
-    <section class="research">
-      <h2>Что показало тестирование</h2>
-      <p>В прототипе я проверял прохождение сценариев, а в опросе отдельно спрашивал об общем впечатлении от Localy.</p>
-      <div class="results">
-        <p><strong>90%</strong>участников успешно прошли предложенные сценарии</p>
-        <p><strong>85%</strong>опрошенных положительно оценили приложение</p>
-      </div>
+    <section class="outcome" id="results">
+      <h2>Результат</h2>
+      <p>В Localy участники находят встречу и договариваются в чате, а организаторы собирают команду. На тестировании я проверил, как люди проходят эти сценарии, а в опросе отдельно спросил об общем впечатлении.</p>
+      <dl class="results">
+        <div><dt>90%</dt><dd>участников прошли предложенные сценарии в прототипе</dd></div>
+        <div><dt>85%</dt><dd>опрошенных положительно оценили приложение</dd></div>
+        <div><dt>Две роли</dt><dd>Можно пойти на встречу или собрать свою компанию.</dd></div>
+        <div><dt>Четыре шага</dt><dd>Описание, дата, место и условия участия для новой встречи.</dd></div>
+      </dl>
     </section>
   </main>
-  <footer><a href="#top">Наверх</a><a href="case-cinemax.html">Следующий кейс: CINEMAX →</a></footer>
+  <footer>
+    <div class="more-links"><span>Ещё кейсы</span><a href="index.html#panel-work">Все работы</a></div>
+    <a class="project-link project-cinemax" href="case-cinemax.html">
+      <div class="project-visual">
+        <video class="project-video" poster="assets/cinemax/welcome.webp" src="assets/cinemax-scenarios.mp4" aria-label="Демонстрация интерфейса CINEMAX" autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+      <h2 class="project-title">CINEMAX</h2>
+      <p class="project-description">Выбор сеанса, покупка билетов и заказ еды в кинозале</p>
+    </a>
+    <a class="back-top" href="#top">Наверх ↑</a>
+  </footer>
   <dialog class="image-viewer" aria-label="Таблица сравнения конкурентов">
     <div class="viewer-toolbar">
       <button type="button" data-zoom="out" aria-label="Уменьшить" title="Уменьшить">−</button>

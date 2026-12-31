@@ -9,9 +9,6 @@
   script.insertAdjacentHTML('beforebegin', `
   <div class="nav-slot">
     <nav class="topbar" aria-label="Навигация по портфолио">
-      <div class="tabs">
-        ${links.join('')}
-      </div>
       <a class="home-link" href="${home ? '#top' : 'index.html'}" title="На главную" aria-label="Даниил Войнов — на главную">
         <svg viewBox="-4 0 474 162" aria-hidden="true">
           <g id="voynov-wordmark">
@@ -43,6 +40,16 @@
           </g>
         </svg>
       </a>
+      <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav-panel">
+        <span></span><span></span><span></span><span></span>
+      </button>
+      <div class="nav-panel" id="nav-panel">
+      <div class="mobile-themes">
+        <button aria-label="Светлая тема"><img src="assets/case-sun.svg" width="19" alt=""></button>
+        <button aria-label="Тёмная тема"><img src="assets/case-moon.svg" width="19" alt=""></button>
+      </div>
+      <div class="tabs">${links.join('')}</div>
+      <div class="mobile-links"></div>
       <div class="tools">
         <details class="contacts">
           <summary>Контакты</summary>
@@ -54,10 +61,22 @@
         </details>
         <button class="theme" type="button" aria-label="Тёмная тема"><img width="19" src="assets/case-moon.svg" alt=""></button>
       </div>
+      </div>
     </nav>
   `);
 
   const topbar = document.querySelector('.topbar');
+  if (home) {
+    const logo = topbar.querySelector('.home-link');
+    logo.classList.add('name-hidden');
+    document.addEventListener('DOMContentLoaded', () => {
+      const title = document.querySelector('.profile h1');
+      if (!title) return logo.classList.remove('name-hidden');
+      new IntersectionObserver(([entry]) => {
+        logo.classList.toggle('name-hidden', entry.isIntersecting);
+      }).observe(title);
+    });
+  }
   function syncHeader() {
     if (scrollY > 64) topbar.classList.add('compact');
     else if (scrollY < 16) topbar.classList.remove('compact');
@@ -66,19 +85,40 @@
   window.addEventListener('pageshow', syncHeader);
   syncHeader();
   const contacts = document.querySelector('.contacts');
+  const toggle = topbar.querySelector('.menu-toggle');
+  const mobile = matchMedia('(max-width: 700px)');
+  contacts.querySelectorAll('a').forEach(link => topbar.querySelector('.mobile-links').append(link.cloneNode(true)));
+  topbar.querySelectorAll('.nav-panel a').forEach((link,i) => link.style.setProperty('--i', i));
+  function setMenu(open) {
+    topbar.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open) contacts.open = false;
+  }
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  mobile.addEventListener('change', () => setMenu(false));
+  window.addEventListener('pageshow', () => setMenu(false));
   document.addEventListener('click', event => {
+    if (!topbar.contains(event.target) || event.target.closest('a') || event.target.matches('.nav-panel')) setMenu(false);
     if (!event.target.closest('.contacts summary')) contacts.open = false;
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && contacts.open) {
       contacts.open = false;
       contacts.querySelector('summary').focus();
+    } else if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
     }
   });
   const theme = document.querySelector('.theme');
   const root = document.documentElement;
+  const modes = topbar.querySelectorAll('.mobile-themes button');
+  modes.forEach((button,i) => button.addEventListener('click', () => {
+    if ((root.dataset.theme === 'dark') !== Boolean(i)) theme.click();
+  }));
   function syncTheme() {
     const dark = root.dataset.theme === 'dark';
+    modes.forEach((button,i) => button.setAttribute('aria-pressed', String(Boolean(i) === dark)));
     theme.setAttribute('aria-pressed', String(dark));
     theme.title = dark ? 'Светлая тема' : 'Тёмная тема';
     theme.querySelector('img').src = dark ? 'assets/case-sun.svg' : 'assets/case-moon.svg';

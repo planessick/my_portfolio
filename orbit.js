@@ -103,10 +103,7 @@
     const dy = from.top - to.top + (from.height - to.height) / 2;
     const small = `translate(${dx}px,${dy}px) scale(${from.width / to.width},${from.height / to.height})`;
     const duration = reduced.matches ? 0 : closing ? 280 : 430;
-    caption.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1 }], {
-      duration: duration / 2, delay: closing ? 0 : duration / 2,
-      direction: closing ? 'reverse' : 'normal', fill: 'both'
-    });
+    if (closing) caption.animate({ opacity: [1, 0] }, { duration: duration / 2, fill: 'forwards' });
     return preview.animate({ transform: closing ? ['none', small] : [small, 'none'] },
       { duration, easing: 'cubic-bezier(.22,.75,.22,1)', fill: 'forwards' });
   }
@@ -114,6 +111,7 @@
   function openCover(cover) {
     selected = cover;
     sync();
+    caption.getAnimations().forEach(animation => animation.cancel());
     preview.src = cover.src;
     preview.style.aspectRatio = cover.naturalWidth + ' / ' + cover.naturalHeight;
     preview.style.width = 'min(80vw, 480px, ' + (68 * cover.naturalWidth / cover.naturalHeight) + 'dvh)';
